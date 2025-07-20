@@ -113,7 +113,7 @@ group :development do
   gem "faker"
   gem "benchmark-ips"
   gem "stackprof"
-  gem "derailed_benchmarks"
+  # gem "derailed_benchmarks" # Temporarily disabled due to dependency issues
   gem "foreman"
 end
 
