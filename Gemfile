@@ -80,6 +80,18 @@ gem "after_commit_everywhere", "~> 1.0"
 # AI
 gem "ruby-openai"
 
+# Finviz API and Market Data Integration
+gem "httparty"
+gem "nokogiri"
+gem "chronic"
+
+# Enhanced charting and technical analysis
+gem "chartkick"
+gem "groupdate"
+
+# WebSocket for real-time updates
+gem "websocket-rails", git: "https://github.com/websocket-rails/websocket-rails.git"
+
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
   gem "brakeman", require: false
