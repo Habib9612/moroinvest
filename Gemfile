@@ -89,8 +89,8 @@ gem "chronic"
 gem "chartkick"
 gem "groupdate"
 
-# WebSocket for real-time updates
-gem "websocket-rails", git: "https://github.com/websocket-rails/websocket-rails.git"
+# WebSocket for real-time updates (temporarily disabled due to compatibility issues)
+# gem "websocket-rails", git: "https://github.com/websocket-rails/websocket-rails.git"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
