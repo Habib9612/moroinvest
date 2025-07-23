@@ -3,14 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maybe Finance Pro - Redirecting...</title>
+    <title>Maybe Finance Pro - Loading...</title>
     <script>
-        // Redirect to our Rails backend which serves the frontend
-        window.location.replace('http://localhost:8001');
+        // Handle different preview environments
+        const currentHost = window.location.host;
+        const backendUrl = `${window.location.protocol}//${currentHost.replace(':3000', ':8001')}`;
+        
+        // For local development, redirect to port 8001
+        if (currentHost.includes('localhost') || currentHost.includes('127.0.0.1')) {
+            window.location.replace(backendUrl);
+        } else {
+            // For preview environments, try to redirect to backend port
+            window.location.replace(backendUrl);
+        }
     </script>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -18,16 +27,33 @@
             margin: 0;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
+            text-align: center;
         }
         .loading {
-            text-align: center;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
     <div class="loading">
-        <h1>Loading Maybe Finance Pro...</h1>
-        <p>Redirecting to your enhanced financial analysis platform...</p>
+        <div class="spinner"></div>
+        <h1>Maybe Finance Pro</h1>
+        <p>Loading your enhanced financial analysis platform...</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">TrendSpider-inspired market analysis with Finviz integration</p>
     </div>
 </body>
 </html>
