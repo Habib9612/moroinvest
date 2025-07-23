@@ -3,98 +3,98 @@
     "test": "Server Health Check",
     "status": "PASS",
     "message": "Rails server is running",
-    "timestamp": "2025-07-23T14:51:33.053065",
+    "timestamp": "2025-07-23T16:18:04.379577",
     "details": null
   },
   {
-    "test": "Authentication Setup",
-    "status": "FAIL",
-    "message": "Cannot access login page: 500",
-    "timestamp": "2025-07-23T14:51:33.945389",
+    "test": "Authentication",
+    "status": "PASS",
+    "message": "Successfully authenticated",
+    "timestamp": "2025-07-23T16:18:05.068739",
     "details": null
   },
   {
-    "test": "Securities Index",
-    "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:35.129561",
+    "test": "Securities Index (Web)",
+    "status": "PASS",
+    "message": "Securities index page loads successfully",
+    "timestamp": "2025-07-23T16:18:05.144694",
     "details": null
   },
   {
     "test": "Security Show (AAPL)",
-    "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:36.651213",
+    "status": "PASS",
+    "message": "Security AAPL page loads successfully",
+    "timestamp": "2025-07-23T16:18:05.786872",
     "details": null
   },
   {
     "test": "Finviz Data (AAPL)",
     "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:38.111227",
-    "details": null
+    "message": "Invalid JSON response",
+    "timestamp": "2025-07-23T16:18:06.426727",
+    "details": "<!-- BEGIN app/views/layouts/landing.html.erb --><!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  \n  <title"
   },
   {
     "test": "Sync Finviz (AAPL)",
     "status": "FAIL",
     "message": "Unprocessable entity - sync failed",
-    "timestamp": "2025-07-23T14:51:38.905568",
+    "timestamp": "2025-07-23T16:18:07.205430",
     "details": null
   },
   {
     "test": "API Securities Index",
     "status": "FAIL",
     "message": "HTTP 404: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:39.598819",
+    "timestamp": "2025-07-23T16:18:07.912137",
     "details": null
   },
   {
     "test": "API Finviz Data (AAPL)",
     "status": "FAIL",
     "message": "HTTP 404: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:40.301832",
+    "timestamp": "2025-07-23T16:18:08.796655",
     "details": null
   },
   {
     "test": "Error Handling",
     "status": "FAIL",
-    "message": "Expected 404, got 500",
-    "timestamp": "2025-07-23T14:51:41.786297",
+    "message": "Expected 404, got 200",
+    "timestamp": "2025-07-23T16:18:09.442843",
     "details": null
   },
   {
     "test": "Database Relationships",
-    "status": "FAIL",
-    "message": "Some securities not accessible",
-    "timestamp": "2025-07-23T14:51:43.281204",
+    "status": "PASS",
+    "message": "All test securities accessible",
+    "timestamp": "2025-07-23T16:18:10.383605",
     "details": null
   },
   {
     "test": "Finviz Data (MSFT)",
     "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:44.753045",
-    "details": null
+    "message": "Invalid JSON response",
+    "timestamp": "2025-07-23T16:18:11.028826",
+    "details": "<!-- BEGIN app/views/layouts/landing.html.erb --><!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  \n  <title"
   },
   {
     "test": "Security Show (MSFT)",
-    "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:46.242530",
+    "status": "PASS",
+    "message": "Security MSFT page loads successfully",
+    "timestamp": "2025-07-23T16:18:11.671235",
     "details": null
   },
   {
     "test": "Finviz Data (GOOGL)",
     "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:47.715004",
-    "details": null
+    "message": "Invalid JSON response",
+    "timestamp": "2025-07-23T16:18:12.309813",
+    "details": "<!-- BEGIN app/views/layouts/landing.html.erb --><!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  \n  <title"
   },
   {
     "test": "Security Show (GOOGL)",
-    "status": "FAIL",
-    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
-    "timestamp": "2025-07-23T14:51:49.188738",
+    "status": "PASS",
+    "message": "Security GOOGL page loads successfully",
+    "timestamp": "2025-07-23T16:18:12.955058",
     "details": null
   }
 ]
