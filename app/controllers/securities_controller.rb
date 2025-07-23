@@ -63,6 +63,8 @@ class SecuritiesController < ApplicationController
   def set_security
     if params[:ticker].present?
       @security = Security.find_by!(ticker: params[:ticker].upcase)
+    elsif params[:id] =~ /\A[A-Z]{1,5}\z/  # Check if ID looks like a ticker symbol
+      @security = Security.find_by!(ticker: params[:id].upcase)
     else
       @security = Security.find(params[:id])
     end
