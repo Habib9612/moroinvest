@@ -38,6 +38,13 @@ class PagesController < ApplicationController
     # If there's an error with the dashboard, redirect to securities for demo
     redirect_to securities_path
   end
+  
+  private
+  
+  def allow_iframe_embedding
+    response.headers.delete('X-Frame-Options')
+    response.headers['X-Frame-Options'] = 'ALLOWALL'
+  end
 
   def changelog
     @release_notes = github_provider.fetch_latest_release_notes
