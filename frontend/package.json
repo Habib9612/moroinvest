@@ -1,0 +1,10 @@
+{
+  "name": "maybe-finance-frontend",
+  "version": "1.0.0",
+  "description": "Frontend proxy for Maybe Finance Pro Rails application",
+  "scripts": {
+    "start": "python3 -m http.server 3000",
+    "dev": "python3 -m http.server 3000"
+  },
+  "dependencies": {}
+}
