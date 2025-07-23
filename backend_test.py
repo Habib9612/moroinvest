@@ -16,9 +16,14 @@ class MaybeFinanceBackendTester:
         self.api_base_url = f"{base_url}/api/v1"
         self.test_results = []
         self.session = requests.Session()
+        self.authenticated = False
         
         # Test securities that should exist
         self.test_securities = ["AAPL", "MSFT", "GOOGL"]
+        
+        # Demo user credentials
+        self.demo_email = "user@maybe.local"
+        self.demo_password = "password"
         
     def log_test(self, test_name, status, message="", details=None):
         """Log test results"""
