@@ -1,5 +1,23 @@
-<div class="container">
-  <h1><%= @security.ticker %> - <%= @security.name %></h1>
+<div class="main-header">
+  <div class="header-container">
+    <a href="/" class="logo">
+      <img src="/moroinvest-logo.svg" alt="moroinvest" style="height: 40px; width: 40px; margin-right: 10px; vertical-align: middle;">
+      moroinvest
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/securities">Securities</a></li>
+        <li><a href="/sessions/new">Sign In</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="container" style="padding: 2rem; min-height: 80vh;">
+  <div class="text-center mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #1e293b;"><%= @security.ticker %> - <%= @security.name %></h1>
+  </div>
   
   <div class="security-details">
     <div class="basic-info">
