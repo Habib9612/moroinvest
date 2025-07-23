@@ -1,0 +1,93 @@
+[
+  {
+    "test": "Server Health Check",
+    "status": "PASS",
+    "message": "Rails server is running",
+    "timestamp": "2025-07-23T14:48:52.150084",
+    "details": null
+  },
+  {
+    "test": "Securities Index",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:48:53.195422",
+    "details": null
+  },
+  {
+    "test": "Security Show (AAPL)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:48:54.685771",
+    "details": null
+  },
+  {
+    "test": "Finviz Data (AAPL)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:48:56.184649",
+    "details": null
+  },
+  {
+    "test": "Sync Finviz (AAPL)",
+    "status": "FAIL",
+    "message": "Unprocessable entity - sync failed",
+    "timestamp": "2025-07-23T14:48:57.006686",
+    "details": null
+  },
+  {
+    "test": "API Securities Index",
+    "status": "FAIL",
+    "message": "HTTP 404: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:48:57.711026",
+    "details": null
+  },
+  {
+    "test": "API Finviz Data (AAPL)",
+    "status": "FAIL",
+    "message": "HTTP 404: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:48:58.397600",
+    "details": null
+  },
+  {
+    "test": "Error Handling",
+    "status": "FAIL",
+    "message": "Expected 404, got 500",
+    "timestamp": "2025-07-23T14:49:00.055948",
+    "details": null
+  },
+  {
+    "test": "Database Relationships",
+    "status": "FAIL",
+    "message": "Some securities not accessible",
+    "timestamp": "2025-07-23T14:49:01.541520",
+    "details": null
+  },
+  {
+    "test": "Finviz Data (MSFT)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:49:03.178381",
+    "details": null
+  },
+  {
+    "test": "Security Show (MSFT)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:49:04.651761",
+    "details": null
+  },
+  {
+    "test": "Finviz Data (GOOGL)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:49:06.128464",
+    "details": null
+  },
+  {
+    "test": "Security Show (GOOGL)",
+    "status": "FAIL",
+    "message": "HTTP 500: <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"turbo-visit-control\" content=\"reload\">\n  <title>",
+    "timestamp": "2025-07-23T14:49:07.601443",
+    "details": null
+  }
+]
