@@ -2,6 +2,9 @@ class PagesController < ApplicationController
   include Periodable
 
   skip_authentication only: [:redis_configuration_error, :landing]
+  
+  # Allow iframe embedding for preview systems
+  before_action :allow_iframe_embedding, only: [:landing]
 
   def landing
     # Landing page for non-authenticated users
