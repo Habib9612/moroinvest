@@ -1,5 +1,8 @@
 class SecuritiesController < ApplicationController
   before_action :set_security, only: [:show, :finviz_data, :sync_finviz]
+  
+  # Allow public access to securities for demo purposes
+  skip_authentication only: [:index, :show, :finviz_data]
 
   def index
     @securities = Security.search_provider(
