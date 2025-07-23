@@ -39,6 +39,8 @@ body {
   font-weight: bold;
   text-decoration: none;
   color: white;
+  display: flex;
+  align-items: center;
 }
 
 .nav-links {
