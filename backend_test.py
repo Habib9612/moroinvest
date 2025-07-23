@@ -281,8 +281,12 @@ class MaybeFinanceBackendTester:
     def test_error_handling(self):
         """Test error handling for non-existent securities"""
         try:
-            # Test with non-existent ticker
-            response = self.session.get(f"{self.base_url}/securities/NONEXISTENT/finviz_data", timeout=10)
+            # Test with non-existent ticker - use a fresh session to avoid authentication issues
+            fresh_session = requests.Session()
+            response = fresh_session.get(f"{self.base_url}/securities/NONEXISTENT/finviz_data", 
+                                       timeout=10, 
+                                       allow_redirects=False,
+                                       headers={'Accept': 'application/json'})
             
             if response.status_code == 404:
                 self.log_test("Error Handling", "PASS", "Properly handles non-existent security")
