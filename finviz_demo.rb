@@ -6,8 +6,7 @@ puts "=== FINVIZ INTEGRATION DEMO ==="
 puts "Enhanced Maybe Finance App with TrendSpider-inspired features"
 puts
 
-# Load Rails environment
-require_relative '../config/environment'
+# Load Rails environment - this line removed since rails runner already loads it
 
 puts "🔄 Testing Finviz Service Integration..."
 puts
