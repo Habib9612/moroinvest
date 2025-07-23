@@ -3,98 +3,98 @@
     "test": "Server Health Check",
     "status": "PASS",
     "message": "Rails server is running",
-    "timestamp": "2025-07-23T16:20:40.476299",
+    "timestamp": "2025-07-23T16:22:34.343101",
     "details": null
   },
   {
     "test": "Authentication",
     "status": "PASS",
     "message": "Successfully authenticated",
-    "timestamp": "2025-07-23T16:20:41.187623",
+    "timestamp": "2025-07-23T16:22:34.986390",
     "details": null
   },
   {
     "test": "Securities Index (Web)",
     "status": "PASS",
     "message": "Securities index page loads successfully",
-    "timestamp": "2025-07-23T16:20:41.273552",
+    "timestamp": "2025-07-23T16:22:35.067744",
     "details": null
   },
   {
     "test": "Security Show (AAPL)",
     "status": "PASS",
     "message": "Security AAPL page loads successfully",
-    "timestamp": "2025-07-23T16:20:41.857906",
+    "timestamp": "2025-07-23T16:22:35.686497",
     "details": null
   },
   {
     "test": "Finviz Data (AAPL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:20:42.468574",
+    "timestamp": "2025-07-23T16:22:36.259621",
     "details": "Stock price: 229.48"
   },
   {
     "test": "Sync Finviz (AAPL)",
-    "status": "FAIL",
-    "message": "Unprocessable entity - sync failed",
-    "timestamp": "2025-07-23T16:20:43.235746",
+    "status": "PASS",
+    "message": "Finviz sync successful: Finviz data synchronized successfully",
+    "timestamp": "2025-07-23T16:22:42.399544",
     "details": null
   },
   {
     "test": "API Securities Index",
     "status": "PASS",
     "message": "API returned 3 securities",
-    "timestamp": "2025-07-23T16:20:43.812057",
+    "timestamp": "2025-07-23T16:22:42.971952",
     "details": null
   },
   {
     "test": "API Finviz Data (AAPL)",
     "status": "PASS",
     "message": "API Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:20:44.385156",
+    "timestamp": "2025-07-23T16:22:43.559699",
     "details": null
   },
   {
     "test": "Error Handling",
     "status": "FAIL",
     "message": "Expected 404, got 200",
-    "timestamp": "2025-07-23T16:20:45.031330",
+    "timestamp": "2025-07-23T16:22:44.218303",
     "details": null
   },
   {
     "test": "Database Relationships",
     "status": "PASS",
     "message": "All test securities accessible",
-    "timestamp": "2025-07-23T16:20:45.746463",
+    "timestamp": "2025-07-23T16:22:44.940958",
     "details": null
   },
   {
     "test": "Finviz Data (MSFT)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:20:46.318255",
+    "timestamp": "2025-07-23T16:22:45.519481",
     "details": "Stock price: 549.26"
   },
   {
     "test": "Security Show (MSFT)",
     "status": "PASS",
     "message": "Security MSFT page loads successfully",
-    "timestamp": "2025-07-23T16:20:46.893660",
+    "timestamp": "2025-07-23T16:22:46.102532",
     "details": null
   },
   {
     "test": "Finviz Data (GOOGL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:20:47.463287",
+    "timestamp": "2025-07-23T16:22:46.680110",
     "details": "Stock price: 204.68"
   },
   {
     "test": "Security Show (GOOGL)",
     "status": "PASS",
     "message": "Security GOOGL page loads successfully",
-    "timestamp": "2025-07-23T16:20:48.046951",
+    "timestamp": "2025-07-23T16:22:47.259878",
     "details": null
   }
 ]
