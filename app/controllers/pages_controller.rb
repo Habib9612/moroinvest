@@ -6,7 +6,7 @@ class PagesController < ApplicationController
   def landing
     # Landing page for non-authenticated users
     @featured_securities = Security.limit(3)
-    render layout: 'application'
+    render layout: 'landing'
   end
 
   def dashboard
