@@ -182,7 +182,12 @@ Rails.application.routes.draw do
   resources :other_assets, only: %i[new create edit update]
   resources :other_liabilities, only: %i[new create edit update]
 
-  resources :securities, only: :index
+  resources :securities, only: [:index, :show] do
+    member do
+      get :finviz_data
+      post :sync_finviz
+    end
+  end
 
   resources :invite_codes, only: %i[index create]
 
