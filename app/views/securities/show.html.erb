@@ -1,0 +1,187 @@
+<div class="container">
+  <h1><%= @security.ticker %> - <%= @security.name %></h1>
+  
+  <div class="security-details">
+    <div class="basic-info">
+      <h2>Basic Information</h2>
+      <p><strong>Ticker:</strong> <%= @security.ticker %></p>
+      <p><strong>Name:</strong> <%= @security.name %></p>
+      <p><strong>Exchange:</strong> <%= @security.exchange_operating_mic %></p>
+      <p><strong>Country:</strong> <%= @security.country_code %></p>
+    </div>
+
+    <% if @finviz_data.present? %>
+      <div class="finviz-data">
+        <h2>Market Data (Finviz) 
+          <small>Last updated: <%= @finviz_data.synced_at.strftime("%Y-%m-%d %H:%M") if @finviz_data.synced_at %></small>
+        </h2>
+        
+        <div class="market-metrics">
+          <div class="metric">
+            <strong>Price:</strong> $<%= @finviz_data.price %>
+            <% if @finviz_data.change.present? %>
+              <span class="<%= @finviz_data.change >= 0 ? 'positive' : 'negative' %>">
+                (<%= @finviz_data.change >= 0 ? '+' : '' %><%= @finviz_data.change %> / <%= @finviz_data.change_percent %>)
+              </span>
+            <% end %>
+          </div>
+          
+          <div class="metrics-grid">
+            <div class="metric"><strong>Volume:</strong> <%= number_with_delimiter(@finviz_data.volume) if @finviz_data.volume %></div>
+            <div class="metric"><strong>Market Cap:</strong> $<%= number_with_delimiter(@finviz_data.market_cap) if @finviz_data.market_cap %></div>
+            <div class="metric"><strong>P/E Ratio:</strong> <%= @finviz_data.pe_ratio if @finviz_data.pe_ratio %></div>
+            <div class="metric"><strong>Forward P/E:</strong> <%= @finviz_data.forward_pe if @finviz_data.forward_pe %></div>
+            <div class="metric"><strong>PEG:</strong> <%= @finviz_data.peg if @finviz_data.peg %></div>
+            <div class="metric"><strong>Dividend Yield:</strong> <%= @finviz_data.dividend_yield %>% if @finviz_data.dividend_yield %></div>
+            <div class="metric"><strong>Beta:</strong> <%= @finviz_data.beta if @finviz_data.beta %></div>
+            <div class="metric"><strong>EPS:</strong> $<%= @finviz_data.eps if @finviz_data.eps %></div>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="no-data">
+        <p>No Finviz data available. Click "Sync Finviz Data" to fetch latest information.</p>
+      </div>
+    <% end %>
+
+    <% if @analyst_targets.present? %>
+      <div class="analyst-targets">
+        <h2>Analyst Targets</h2>
+        <p><strong>Target Price:</strong> $<%= @analyst_targets.target_price if @analyst_targets.target_price %></p>
+        <p><strong>Recommendation:</strong> <%= @analyst_targets.recommendation if @analyst_targets.recommendation %></p>
+        <p><strong>Rating:</strong> <%= @analyst_targets.rating if @analyst_targets.rating %></p>
+      </div>
+    <% end %>
+
+    <% if @insider_tradings.present? %>
+      <div class="insider-trading">
+        <h2>Recent Insider Trading</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Owner</th>
+              <th>Relationship</th>
+              <th>Transaction</th>
+              <th>Shares</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @insider_tradings.each do |trading| %>
+              <tr>
+                <td><%= trading.transaction_date.strftime("%Y-%m-%d") if trading.transaction_date %></td>
+                <td><%= trading.owner_name %></td>
+                <td><%= trading.relationship %></td>
+                <td><%= trading.transaction_type %></td>
+                <td><%= number_with_delimiter(trading.shares) if trading.shares %></td>
+                <td>$<%= number_with_delimiter(trading.value) if trading.value %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <% if @news_articles.present? %>
+      <div class="news-articles">
+        <h2>Recent News</h2>
+        <% @news_articles.each do |article| %>
+          <div class="news-item">
+            <h4><%= link_to article.title, article.url, target: "_blank" %></h4>
+            <p><small><%= article.source %> - <%= article.publication_date.strftime("%Y-%m-%d") if article.publication_date %></small></p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="actions">
+    <%= link_to "← Back to Securities", securities_path, class: "btn" %>
+    <%= link_to "Sync Finviz Data", sync_finviz_security_path(@security), method: :post, class: "btn" %>
+  </div>
+</div>
+
+<style>
+.security-details {
+  margin-bottom: 30px;
+}
+
+.basic-info, .finviz-data, .analyst-targets, .insider-trading, .news-articles {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.metric {
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.positive {
+  color: green;
+}
+
+.negative {
+  color: red;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table th {
+  background: #f8f9fa;
+  font-weight: bold;
+}
+
+.news-item {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.news-item h4 {
+  margin: 0 0 5px 0;
+}
+
+.news-item a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+.news-item a:hover {
+  text-decoration: underline;
+}
+
+.no-data {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  padding: 15px;
+  color: #856404;
+}
+</style>
