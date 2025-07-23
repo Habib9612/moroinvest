@@ -208,6 +208,14 @@ Rails.application.routes.draw do
       resources :transactions, only: [ :index, :show, :create, :update, :destroy ]
       resource :usage, only: [ :show ], controller: "usage"
 
+      # Securities and Finviz integration
+      resources :securities, only: [ :index, :show ] do
+        member do
+          get :finviz_data
+          post :sync_finviz
+        end
+      end
+
       resources :chats, only: [ :index, :show, :create, :update, :destroy ] do
         resources :messages, only: [ :create ] do
           post :retry, on: :collection
