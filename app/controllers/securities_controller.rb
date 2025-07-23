@@ -58,10 +58,13 @@ class SecuritiesController < ApplicationController
   private
 
   def set_security
-    @security = Security.find_by!(ticker: params[:ticker]&.upcase) ||
-                Security.find(params[:id])
+    if params[:ticker].present?
+      @security = Security.find_by!(ticker: params[:ticker].upcase)
+    else
+      @security = Security.find(params[:id])
+    end
   rescue ActiveRecord::RecordNotFound
-    render json: { error: "Security not found" }, status: :not_found
+    redirect_to securities_path, alert: "Security not found"
   end
 
   def finviz_data_json(data)
