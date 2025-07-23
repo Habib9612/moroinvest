@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
+ActiveRecord::Schema[7.2].define(version: 2025_07_20_181345) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -88,6 +88,17 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["addressable_type", "addressable_id"], name: "index_addresses_on_addressable"
+  end
+
+  create_table "analyst_targets", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "security_id", null: false
+    t.decimal "target_price"
+    t.string "recommendation"
+    t.string "rating"
+    t.datetime "rating_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["security_id"], name: "index_analyst_targets_on_security_id"
   end
 
   create_table "api_keys", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -256,6 +267,26 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
     t.datetime "latest_sync_completed_at", default: -> { "CURRENT_TIMESTAMP" }
   end
 
+  create_table "finviz_data", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "security_id", null: false
+    t.decimal "price"
+    t.decimal "change"
+    t.string "change_percent"
+    t.bigint "volume"
+    t.bigint "market_cap"
+    t.decimal "pe_ratio"
+    t.decimal "forward_pe"
+    t.decimal "peg"
+    t.decimal "dividend_yield"
+    t.decimal "beta"
+    t.decimal "eps"
+    t.bigint "shares_outstanding"
+    t.datetime "synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["security_id"], name: "index_finviz_data_on_security_id"
+  end
+
   create_table "holdings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "account_id", null: false
     t.uuid "security_id", null: false
@@ -361,6 +392,20 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
     t.index ["family_id"], name: "index_imports_on_family_id"
   end
 
+  create_table "insider_tradings", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "security_id", null: false
+    t.string "owner_name"
+    t.string "relationship"
+    t.date "transaction_date"
+    t.string "transaction_type"
+    t.decimal "cost"
+    t.integer "shares"
+    t.decimal "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["security_id"], name: "index_insider_tradings_on_security_id"
+  end
+
   create_table "investments", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -446,6 +491,18 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
     t.index ["oauth_application_id"], name: "index_mobile_devices_on_oauth_application_id"
     t.index ["user_id", "device_id"], name: "index_mobile_devices_on_user_id_and_device_id", unique: true
     t.index ["user_id"], name: "index_mobile_devices_on_user_id"
+  end
+
+  create_table "news_articles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "security_id", null: false
+    t.string "title"
+    t.text "url"
+    t.date "publication_date"
+    t.string "source"
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["security_id"], name: "index_news_articles_on_security_id"
   end
 
   create_table "oauth_access_grants", force: :cascade do |t|
@@ -807,6 +864,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
   add_foreign_key "accounts", "plaid_accounts"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "analyst_targets", "securities"
   add_foreign_key "api_keys", "users"
   add_foreign_key "balances", "accounts", on_delete: :cascade
   add_foreign_key "budget_categories", "budgets"
@@ -816,6 +874,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
   add_foreign_key "chats", "users"
   add_foreign_key "entries", "accounts"
   add_foreign_key "entries", "imports"
+  add_foreign_key "finviz_data", "securities"
   add_foreign_key "holdings", "accounts"
   add_foreign_key "holdings", "securities"
   add_foreign_key "impersonation_session_logs", "impersonation_sessions"
@@ -823,11 +882,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_120146) do
   add_foreign_key "impersonation_sessions", "users", column: "impersonator_id"
   add_foreign_key "import_rows", "imports"
   add_foreign_key "imports", "families"
+  add_foreign_key "insider_tradings", "securities"
   add_foreign_key "invitations", "families"
   add_foreign_key "invitations", "users", column: "inviter_id"
   add_foreign_key "merchants", "families"
   add_foreign_key "messages", "chats"
   add_foreign_key "mobile_devices", "users"
+  add_foreign_key "news_articles", "securities"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"
   add_foreign_key "plaid_accounts", "plaid_items"
