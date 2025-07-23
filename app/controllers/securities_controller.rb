@@ -72,7 +72,10 @@ class SecuritiesController < ApplicationController
       @security = Security.find(params[:id])
     end
   rescue ActiveRecord::RecordNotFound
-    redirect_to securities_path, alert: "Security not found"
+    respond_to do |format|
+      format.html { redirect_to securities_path, alert: "Security not found" }
+      format.json { render json: { error: "Security not found" }, status: :not_found }
+    end
   end
 
   def finviz_data_json(data)
