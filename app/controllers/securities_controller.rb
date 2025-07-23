@@ -121,4 +121,9 @@ class SecuritiesController < ApplicationController
       source: article.source
     }
   end
+  
+  def allow_iframe_embedding
+    response.headers.delete('X-Frame-Options')
+    response.headers['X-Frame-Options'] = 'ALLOWALL'
+  end
 end
