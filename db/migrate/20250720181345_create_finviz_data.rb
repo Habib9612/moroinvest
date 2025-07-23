@@ -14,7 +14,7 @@ class CreateFinvizData < ActiveRecord::Migration[7.2]
       t.decimal :beta
       t.decimal :eps
       t.bigint :shares_outstanding
-      t.datetime :updated_at
+      t.datetime :synced_at
 
       t.timestamps
     end
