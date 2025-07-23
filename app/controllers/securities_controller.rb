@@ -2,7 +2,7 @@ class SecuritiesController < ApplicationController
   before_action :set_security, only: [:show, :finviz_data, :sync_finviz]
   
   # Allow public access to securities for demo purposes
-  skip_authentication only: [:index, :show, :finviz_data]
+  skip_authentication only: [:index, :show, :finviz_data, :sync_finviz]
   
   # Skip CSRF protection for API-like endpoints
   skip_before_action :verify_authenticity_token, only: [:finviz_data, :sync_finviz]
