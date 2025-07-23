@@ -5,7 +5,7 @@ class CreateAnalystTargets < ActiveRecord::Migration[7.2]
       t.decimal :target_price
       t.string :recommendation
       t.string :rating
-      t.datetime :updated_at
+      t.datetime :rating_date
 
       t.timestamps
     end
