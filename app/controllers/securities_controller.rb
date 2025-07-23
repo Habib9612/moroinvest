@@ -5,10 +5,15 @@ class SecuritiesController < ApplicationController
   skip_authentication only: [:index, :show, :finviz_data]
 
   def index
-    @securities = Security.search_provider(
-      params[:q],
-      country_code: params[:country_code] == "US" ? "US" : nil
-    )
+    if params[:q].present?
+      @securities = Security.where("ticker ILIKE ? OR name ILIKE ?", "%#{params[:q]}%", "%#{params[:q]}%")
+    else
+      @securities = Security.all
+    end
+    
+    @securities = @securities.where(country_code: "US") if params[:country_code] == "US"
+    @securities = @securities.limit(20)
+    
     render layout: 'landing'
   end
 
