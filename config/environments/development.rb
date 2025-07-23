@@ -88,4 +88,13 @@ Rails.application.configure do
 
   # Allow connection from any host in development
   config.hosts = nil
+  
+  # Remove X-Frame-Options to allow iframe embedding for preview
+  config.force_ssl = false
+  config.ssl_options = { redirect: false }
+  
+  # Allow iframe embedding for preview systems
+  config.content_security_policy do |policy|
+    policy.frame_ancestors :self, "*"
+  end
 end
