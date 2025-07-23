@@ -1,0 +1,207 @@
+<div class="main-header">
+  <div class="header-container">
+    <a href="/" class="logo">💰 Maybe Finance Pro</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="/securities">Securities</a></li>
+        <li><a href="/sessions/new">Sign In</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-container">
+    <h1>Advanced Financial Analysis</h1>
+    <p>TrendSpider-inspired market analysis with free Finviz integration. Get comprehensive stock data, insider trading insights, analyst targets, and real-time news - all in one powerful platform.</p>
+    <div class="cta-buttons">
+      <a href="/securities" class="btn btn-primary">Explore Securities</a>
+      <a href="/sessions/new" class="btn btn-secondary">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>Free</h3>
+        <p>Finviz API Integration</p>
+      </div>
+      <div class="stat-item">
+        <h3>15-20min</h3>
+        <p>Delayed Market Data</p>
+      </div>
+      <div class="stat-item">
+        <h3>10+</h3>
+        <p>Financial Metrics</p>
+      </div>
+      <div class="stat-item">
+        <h3>Real-time</h3>
+        <p>News & Insights</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="features-container">
+    <h2 class="section-title">Powerful Financial Analysis Tools</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📈</span>
+        <h3>Advanced Stock Analysis</h3>
+        <p>Get comprehensive stock data including P/E ratios, Beta, EPS, market cap, and volume analysis with TrendSpider-inspired metrics.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">👥</span>
+        <h3>Insider Trading Tracking</h3>
+        <p>Monitor insider trading activities, track executive transactions, and analyze ownership changes in real-time.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Analyst Price Targets</h3>
+        <p>Access professional analyst recommendations, price targets, and ratings to make informed investment decisions.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">📰</span>
+        <h3>Financial News Integration</h3>
+        <p>Stay updated with the latest financial news, earnings reports, and market-moving events affecting your stocks.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Real-time Data Sync</h3>
+        <p>Background job processing ensures your data is always fresh with automatic synchronization and caching.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <h3>Multi-language Support</h3>
+        <p>Available in English and French with manual translations for international users and markets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="demo-container">
+    <h2 class="section-title">Live Market Data Demo</h2>
+    <p>Experience our enhanced financial analysis platform with real market data from major stocks.</p>
+    
+    <div class="demo-preview">
+      <% if @featured_securities.any? %>
+        <div class="securities-grid">
+          <% @featured_securities.each do |security| %>
+            <% finviz_data = security.latest_finviz_data %>
+            <div class="security-card">
+              <div class="security-header">
+                <span class="security-ticker"><%= security.ticker %></span>
+                <% if finviz_data&.price %>
+                  <span class="security-price">$<%= number_with_precision(finviz_data.price, precision: 2) %></span>
+                <% end %>
+              </div>
+              
+              <div class="security-name"><%= security.name %></div>
+              
+              <% if finviz_data %>
+                <div class="security-metrics">
+                  <% if finviz_data.market_cap %>
+                    <div class="metric">
+                      <span class="metric-label">Market Cap:</span>
+                      <span class="metric-value">$<%= number_to_human(finviz_data.market_cap, precision: 2, significant: false, format: '%n%u') %></span>
+                    </div>
+                  <% end %>
+                  
+                  <% if finviz_data.pe_ratio %>
+                    <div class="metric">
+                      <span class="metric-label">P/E Ratio:</span>
+                      <span class="metric-value"><%= number_with_precision(finviz_data.pe_ratio, precision: 2) %></span>
+                    </div>
+                  <% end %>
+                  
+                  <% if finviz_data.beta %>
+                    <div class="metric">
+                      <span class="metric-label">Beta:</span>
+                      <span class="metric-value"><%= number_with_precision(finviz_data.beta, precision: 2) %></span>
+                    </div>
+                  <% end %>
+                  
+                  <% if finviz_data.eps %>
+                    <div class="metric">
+                      <span class="metric-label">EPS:</span>
+                      <span class="metric-value">$<%= number_with_precision(finviz_data.eps, precision: 2) %></span>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="text-center">
+                  <p style="color: #64748b; font-style: italic;">Live data available - sync to view metrics</p>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="/securities" class="btn btn-primary">View All Securities</a>
+        </div>
+      <% else %>
+        <div class="text-center">
+          <p>Loading securities data...</p>
+          <a href="/securities" class="btn btn-primary">View Securities</a>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="features" style="background: #f8fafc;">
+  <div class="features-container">
+    <h2 class="section-title">Enhanced Maybe Finance Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏦</span>
+        <h3>Personal Finance Management</h3>
+        <p>All the original Maybe Finance features - budgeting, account tracking, transaction management, and financial planning.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Investment Portfolio Tracking</h3>
+        <p>Enhanced portfolio management with integrated market data, performance analytics, and risk assessment tools.</p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3>Automated Data Processing</h3>
+        <p>Background jobs handle data synchronization, caching, and processing to ensure optimal performance and reliability.</p>
+      </div>
+    </div>
+    
+    <div class="text-center mt-4">
+      <h3 style="margin-bottom: 1rem;">Ready to Get Started?</h3>
+      <p style="margin-bottom: 2rem; color: #64748b;">Join thousands of users who trust Maybe Finance for their financial management needs.</p>
+      <div class="cta-buttons">
+        <a href="/sessions/new" class="btn btn-primary">Sign In</a>
+        <a href="/securities" class="btn btn-secondary">Explore Features</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <p>&copy; 2025 Maybe Finance Pro. Enhanced with advanced market analysis capabilities.</p>
+    <p style="margin-top: 0.5rem; opacity: 0.8;">
+      <a href="https://github.com/maybe-finance/maybe" target="_blank" style="color: #60a5fa;">Open Source</a> • 
+      <a href="/securities" style="color: #60a5fa;">Securities</a> • 
+      <a href="/sessions/new" style="color: #60a5fa;">Sign In</a>
+    </p>
+  </div>
+</footer>
