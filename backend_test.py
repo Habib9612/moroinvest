@@ -42,6 +42,64 @@ class MaybeFinanceBackendTester:
         if details:
             print(f"   Details: {details}")
     
+    def authenticate(self):
+        """Authenticate with the Rails application"""
+        try:
+            # First get the login page to get CSRF token
+            login_page = self.session.get(f"{self.base_url}/sessions/new", timeout=10)
+            if login_page.status_code != 200:
+                self.log_test("Authentication Setup", "FAIL", f"Cannot access login page: {login_page.status_code}")
+                return False
+            
+            # Extract CSRF token from the page
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(login_page.text, 'html.parser')
+            csrf_token = None
+            
+            # Look for CSRF token in meta tag
+            csrf_meta = soup.find('meta', {'name': 'csrf-token'})
+            if csrf_meta:
+                csrf_token = csrf_meta.get('content')
+            
+            # If not found in meta, look for it in a hidden input
+            if not csrf_token:
+                csrf_input = soup.find('input', {'name': 'authenticity_token'})
+                if csrf_input:
+                    csrf_token = csrf_input.get('value')
+            
+            if not csrf_token:
+                self.log_test("Authentication Setup", "WARN", "No CSRF token found, trying without it")
+            
+            # Prepare login data
+            login_data = {
+                'email': self.demo_email,
+                'password': self.demo_password
+            }
+            
+            if csrf_token:
+                login_data['authenticity_token'] = csrf_token
+            
+            # Attempt login
+            login_response = self.session.post(
+                f"{self.base_url}/sessions", 
+                data=login_data,
+                timeout=10,
+                allow_redirects=True
+            )
+            
+            # Check if login was successful (should redirect to dashboard)
+            if login_response.status_code == 200 and 'sessions/new' not in login_response.url:
+                self.authenticated = True
+                self.log_test("Authentication", "PASS", "Successfully authenticated")
+                return True
+            else:
+                self.log_test("Authentication", "FAIL", f"Login failed: {login_response.status_code}")
+                return False
+                
+        except Exception as e:
+            self.log_test("Authentication", "FAIL", f"Authentication error: {str(e)}")
+            return False
+    
     def test_server_health(self):
         """Test if the Rails server is running and healthy"""
         try:
