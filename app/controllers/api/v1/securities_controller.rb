@@ -2,7 +2,9 @@ class Api::V1::SecuritiesController < Api::V1::BaseController
   before_action :set_security, only: [:show, :finviz_data, :sync_finviz]
   
   # Allow public access to securities for demo purposes
-  skip_before_action :authenticate_user!, only: [:index, :show, :finviz_data]
+  skip_before_action :authenticate_request!, only: [:index, :show, :finviz_data]
+  skip_before_action :check_api_key_rate_limit, only: [:index, :show, :finviz_data]
+  skip_before_action :log_api_access, only: [:index, :show, :finviz_data]
 
   def index
     if params[:q].present?
