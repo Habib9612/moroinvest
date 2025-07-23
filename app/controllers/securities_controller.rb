@@ -4,6 +4,9 @@ class SecuritiesController < ApplicationController
   # Allow public access to securities for demo purposes
   skip_authentication only: [:index, :show, :finviz_data]
   
+  # Skip CSRF protection for API-like endpoints
+  skip_before_action :verify_authenticity_token, only: [:finviz_data, :sync_finviz]
+  
   # Allow iframe embedding for preview systems
   before_action :allow_iframe_embedding, only: [:index, :show]
 
