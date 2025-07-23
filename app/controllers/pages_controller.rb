@@ -1,7 +1,13 @@
 class PagesController < ApplicationController
   include Periodable
 
-  skip_authentication only: :redis_configuration_error
+  skip_authentication only: [:redis_configuration_error, :landing]
+
+  def landing
+    # Landing page for non-authenticated users
+    @featured_securities = Security.limit(3)
+    render layout: 'application'
+  end
 
   def dashboard
     @balance_sheet = Current.family.balance_sheet
@@ -25,6 +31,9 @@ class PagesController < ApplicationController
     @cashflow_sankey_data = build_cashflow_sankey_data(income_totals, expense_totals, family_currency)
 
     @breadcrumbs = [ [ "Home", root_path ], [ "Dashboard", nil ] ]
+  rescue => e
+    # If there's an error with the dashboard, redirect to securities for demo
+    redirect_to securities_path
   end
 
   def changelog
