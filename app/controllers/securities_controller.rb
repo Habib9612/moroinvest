@@ -9,6 +9,7 @@ class SecuritiesController < ApplicationController
       params[:q],
       country_code: params[:country_code] == "US" ? "US" : nil
     )
+    render layout: 'landing'
   end
 
   def show
@@ -16,6 +17,7 @@ class SecuritiesController < ApplicationController
     @insider_tradings = @security.insider_tradings.order(transaction_date: :desc).limit(10)
     @analyst_targets = @security.analyst_targets.order(rating_date: :desc).first
     @news_articles = @security.news_articles.order(publication_date: :desc).limit(10)
+    render layout: 'landing'
   end
 
   def finviz_data
