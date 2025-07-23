@@ -1,0 +1,78 @@
+<div class="container">
+  <h1>Securities</h1>
+  
+  <div class="search-form">
+    <%= form_with url: securities_path, method: :get, local: true do |form| %>
+      <%= form.text_field :q, placeholder: "Search securities...", value: params[:q] %>
+      <%= form.select :country_code, [["All", ""], ["US", "US"]], { selected: params[:country_code] } %>
+      <%= form.submit "Search", class: "btn" %>
+    <% end %>
+  </div>
+
+  <div class="securities-list">
+    <% @securities.each do |security| %>
+      <div class="security-card">
+        <h3><%= link_to security.ticker, security_path(security) %></h3>
+        <p><strong>Name:</strong> <%= security.name %></p>
+        <p><strong>Exchange:</strong> <%= security.exchange_operating_mic %></p>
+        <p><strong>Country:</strong> <%= security.country_code %></p>
+        
+        <div class="actions">
+          <%= link_to "View Details", security_path(security), class: "btn" %>
+          <%= link_to "Sync Finviz Data", sync_finviz_security_path(security), method: :post, class: "btn" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @securities.empty? %>
+    <p>No securities found. Try adjusting your search criteria.</p>
+  <% end %>
+</div>
+
+<style>
+.security-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.security-card h3 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.security-card h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.security-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  margin-top: 15px;
+}
+
+.actions .btn {
+  margin-right: 10px;
+}
+
+.search-form {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.search-form input, .search-form select {
+  padding: 8px 12px;
+  margin-right: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+</style>
