@@ -328,6 +328,10 @@ class MaybeFinanceBackendTester:
             print("❌ Server is not running. Aborting tests.")
             return False
         
+        # Authenticate before running other tests
+        if not self.authenticate():
+            print("❌ Authentication failed. Some tests may fail.")
+        
         # Run all tests
         tests = [
             self.test_securities_index,
