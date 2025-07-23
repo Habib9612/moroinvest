@@ -1,78 +1,191 @@
-<div class="container">
-  <h1>Securities</h1>
+<div class="main-header">
+  <div class="header-container">
+    <a href="/" class="logo">💰 Maybe Finance Pro</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/securities">Securities</a></li>
+        <li><a href="/sessions/new">Sign In</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="container" style="padding: 2rem; min-height: 80vh;">
+  <div class="text-center mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #1e293b;">Securities Analysis</h1>
+    <p style="font-size: 1.1rem; color: #64748b; max-width: 600px; margin: 0 auto;">
+      Explore comprehensive financial data with TrendSpider-inspired analysis tools and real-time Finviz integration.
+    </p>
+  </div>
   
-  <div class="search-form">
-    <%= form_with url: securities_path, method: :get, local: true do |form| %>
-      <%= form.text_field :q, placeholder: "Search securities...", value: params[:q] %>
-      <%= form.select :country_code, [["All", ""], ["US", "US"]], { selected: params[:country_code] } %>
-      <%= form.submit "Search", class: "btn" %>
+  <div class="search-form" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+    <%= form_with url: securities_path, method: :get, local: true, style: "display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;" do |form| %>
+      <div style="flex: 1; min-width: 200px;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Search Securities</label>
+        <%= form.text_field :q, placeholder: "Search by ticker or name...", value: params[:q], 
+            style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" %>
+      </div>
+      <div style="min-width: 120px;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Market</label>
+        <%= form.select :country_code, [["All Markets", ""], ["US Only", "US"]], { selected: params[:country_code] },
+            { style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" } %>
+      </div>
+      <div>
+        <%= form.submit "Search", class: "btn btn-primary", style: "padding: 0.75rem 1.5rem;" %>
+      </div>
     <% end %>
   </div>
 
-  <div class="securities-list">
+  <div class="securities-grid">
     <% @securities.each do |security| %>
+      <% finviz_data = security.latest_finviz_data %>
       <div class="security-card">
-        <h3><%= link_to security.ticker, security_path(security) %></h3>
-        <p><strong>Name:</strong> <%= security.name %></p>
-        <p><strong>Exchange:</strong> <%= security.exchange_operating_mic %></p>
-        <p><strong>Country:</strong> <%= security.country_code %></p>
+        <div class="security-header">
+          <div>
+            <div class="security-ticker"><%= security.ticker %></div>
+            <div class="security-name"><%= security.name %></div>
+          </div>
+          <div style="text-align: right;">
+            <% if finviz_data&.price %>
+              <div class="security-price">$<%= number_with_precision(finviz_data.price, precision: 2) %></div>
+              <% if finviz_data.change %>
+                <div style="font-size: 0.9rem; color: <%= finviz_data.change >= 0 ? '#059669' : '#dc2626' %>;">
+                  <%= finviz_data.change >= 0 ? '+' : '' %><%= number_with_precision(finviz_data.change, precision: 2) %>
+                  <% if finviz_data.change_percent %>
+                    (<%= finviz_data.change_percent %>)
+                  <% end %>
+                </div>
+              <% end %>
+            <% else %>
+              <div style="color: #64748b; font-style: italic;">No price data</div>
+            <% end %>
+          </div>
+        </div>
         
-        <div class="actions">
-          <%= link_to "View Details", security_path(security), class: "btn" %>
-          <%= link_to "Sync Finviz Data", sync_finviz_security_path(security), method: :post, class: "btn" %>
+        <div style="margin: 1rem 0; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="color: #64748b; font-size: 0.9rem;">Exchange:</span>
+            <span style="font-weight: 600;"><%= security.exchange_operating_mic %></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #64748b; font-size: 0.9rem;">Country:</span>
+            <span style="font-weight: 600;"><%= security.country_code %></span>
+          </div>
+        </div>
+
+        <% if finviz_data %>
+          <div class="security-metrics" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+            <% if finviz_data.market_cap %>
+              <div class="metric">
+                <span class="metric-label">Market Cap:</span>
+                <span class="metric-value">$<%= number_to_human(finviz_data.market_cap, precision: 2, significant: false, format: '%n%u') %></span>
+              </div>
+            <% end %>
+            
+            <% if finviz_data.pe_ratio %>
+              <div class="metric">
+                <span class="metric-label">P/E Ratio:</span>
+                <span class="metric-value"><%= number_with_precision(finviz_data.pe_ratio, precision: 2) %></span>
+              </div>
+            <% end %>
+            
+            <% if finviz_data.beta %>
+              <div class="metric">
+                <span class="metric-label">Beta:</span>
+                <span class="metric-value"><%= number_with_precision(finviz_data.beta, precision: 2) %></span>
+              </div>
+            <% end %>
+            
+            <% if finviz_data.eps %>
+              <div class="metric">
+                <span class="metric-label">EPS:</span>
+                <span class="metric-value">$<%= number_with_precision(finviz_data.eps, precision: 2) %></span>
+              </div>
+            <% end %>
+            
+            <% if finviz_data.synced_at %>
+              <div style="grid-column: 1 / -1; text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                <small style="color: #64748b;">
+                  Updated: <%= finviz_data.synced_at.strftime("%Y-%m-%d %H:%M") %>
+                </small>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+        
+        <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <%= link_to "View Details", security_path(security), class: "btn btn-secondary", style: "padding: 0.5rem 1rem; font-size: 0.9rem; flex: 1;" %>
+          <% unless finviz_data&.synced_at && finviz_data.synced_at > 15.minutes.ago %>
+            <%= link_to "Sync Data", "#", 
+                onclick: "syncFinvizData('#{security.ticker}'); return false;", 
+                class: "btn btn-primary", 
+                style: "padding: 0.5rem 1rem; font-size: 0.9rem; background: #059669;" %>
+          <% end %>
         </div>
       </div>
     <% end %>
   </div>
 
   <% if @securities.empty? %>
-    <p>No securities found. Try adjusting your search criteria.</p>
+    <div style="text-align: center; padding: 4rem 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
+      <h3 style="margin-bottom: 1rem; color: #1e293b;">No Securities Found</h3>
+      <p style="color: #64748b; margin-bottom: 2rem;">Try adjusting your search criteria or browse all available securities.</p>
+      <a href="/securities" class="btn btn-primary">View All Securities</a>
+    </div>
   <% end %>
 </div>
 
-<style>
-.security-card {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
+<footer class="main-footer">
+  <div class="footer-container">
+    <p>&copy; 2025 Maybe Finance Pro. Enhanced with advanced market analysis capabilities.</p>
+  </div>
+</footer>
 
-.security-card h3 {
-  margin-top: 0;
-  color: #007bff;
+<script>
+function syncFinvizData(ticker) {
+  const button = event.target;
+  const originalText = button.textContent;
+  
+  button.textContent = 'Syncing...';
+  button.disabled = true;
+  
+  fetch(`/securities/${ticker}/sync_finviz`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      button.textContent = 'Synced!';
+      button.style.background = '#059669';
+      // Reload page after a short delay to show updated data
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
+    } else {
+      button.textContent = 'Error';
+      button.style.background = '#dc2626';
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+        button.style.background = '';
+      }, 2000);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    button.textContent = 'Error';
+    button.style.background = '#dc2626';
+    setTimeout(() => {
+      button.textContent = originalText;
+      button.disabled = false;
+      button.style.background = '';
+    }, 2000);
+  });
 }
-
-.security-card h3 a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.security-card h3 a:hover {
-  text-decoration: underline;
-}
-
-.actions {
-  margin-top: 15px;
-}
-
-.actions .btn {
-  margin-right: 10px;
-}
-
-.search-form {
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 30px;
-}
-
-.search-form input, .search-form select {
-  padding: 8px 12px;
-  margin-right: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-</style>
+</script>
