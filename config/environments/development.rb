@@ -14,6 +14,9 @@ Rails.application.configure do
   # Show full error reports.
   config.consider_all_requests_local = true
 
+  # Allow all hosts in development for preview functionality
+  config.hosts.clear
+
   # Enable server timing
   config.server_timing = true
 
