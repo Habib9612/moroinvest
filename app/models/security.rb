@@ -5,6 +5,10 @@ class Security < ApplicationRecord
 
   has_many :trades, dependent: :nullify, class_name: "Trade"
   has_many :prices, dependent: :destroy
+  has_many :insider_tradings, dependent: :destroy
+  has_many :analyst_targets, dependent: :destroy
+  has_many :news_articles, dependent: :destroy
+  has_many :finviz_data, dependent: :destroy
 
   validates :ticker, presence: true
   validates :ticker, uniqueness: { scope: :exchange_operating_mic, case_sensitive: false }
@@ -15,6 +19,83 @@ class Security < ApplicationRecord
     @current_price ||= find_or_fetch_price
     return nil if @current_price.nil?
     Money.new(@current_price.price, @current_price.currency)
+  end
+
+  def latest_finviz_data
+    finviz_data.order(synced_at: :desc).first
+  end
+
+  def sync_finviz_data
+    service = FinvizService.new(ticker)
+    data = service.fetch_all_data
+    
+    return false unless data
+
+    ActiveRecord::Base.transaction do
+      # Update or create main finviz data record
+      finviz_record = finviz_data.first_or_initialize
+      finviz_record.update!(
+        price: data[:stock][:price],
+        change: data[:stock][:change]&.to_f,
+        change_percent: data[:stock][:change_percent],
+        volume: data[:stock][:volume],
+        market_cap: data[:stock][:market_cap],
+        pe_ratio: data[:stock][:pe_ratio],
+        forward_pe: data[:stock][:forward_pe],
+        peg: data[:stock][:peg],
+        dividend_yield: data[:stock][:dividend_yield],
+        beta: data[:stock][:beta],
+        eps: data[:stock][:eps],
+        shares_outstanding: data[:stock][:shares_outstanding],
+        synced_at: data[:timestamp]
+      )
+
+      # Update insider trading data
+      if data[:insider].present?
+        insider_tradings.destroy_all # Clear old data
+        data[:insider].each do |insider|
+          insider_tradings.create!(
+            owner_name: insider[:owner_name],
+            relationship: insider[:relationship],
+            transaction_date: insider[:date],
+            transaction_type: insider[:transaction],
+            cost: insider[:cost],
+            shares: insider[:shares],
+            value: insider[:value]
+          )
+        end
+      end
+
+      # Update analyst targets
+      if data[:analyst].present?
+        target = analyst_targets.first_or_initialize
+        target.update!(
+          target_price: data[:analyst][:target_price],
+          recommendation: data[:analyst][:recommendation],
+          rating: data[:analyst][:analyst_rating],
+          rating_date: data[:timestamp]
+        )
+      end
+
+      # Update news articles
+      if data[:news].present?
+        # Keep only the 20 most recent news items
+        news_articles.destroy_all
+        data[:news].each do |article|
+          news_articles.create!(
+            title: article[:title],
+            url: article[:url],
+            publication_date: article[:date],
+            source: article[:source]
+          )
+        end
+      end
+    end
+
+    true
+  rescue => e
+    Rails.logger.error "Failed to sync Finviz data for #{ticker}: #{e.message}"
+    false
   end
 
   def to_combobox_option
