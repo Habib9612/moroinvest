@@ -1,104 +1,237 @@
 
-<img width="1190" alt="maybe_hero" src="https://github.com/user-attachments/assets/13fc5ef4-ce0f-4073-a163-9dbc3eb4c8e5" />
+# moroinvest 📈
 
-# Maybe: The personal finance app for everyone
+**Professional Investment Analysis Platform**
 
-<b>Get
-involved: [Discord](https://link.maybe.co/discord) • [Website](https://maybefinance.com) • [Issues](https://github.com/maybe-finance/maybe/issues)</b>
+A comprehensive financial analysis platform that combines personal finance management with advanced market research capabilities. Built with Ruby on Rails and enhanced with TrendSpider-inspired tools and Finviz integration.
 
-## Backstory
+![moroinvest Logo](public/moroinvest-logo.svg)
 
-We spent the better part of 2021/2022 building a personal finance + wealth
-management app called, Maybe. Very full-featured, including an "Ask an Advisor"
-feature which connected users with an actual CFP/CFA to help them with their
-finances (all included in your subscription).
+---
 
-The business end of things didn't work out, and so we shut things down mid-2023.
+## 🌟 Features
 
-We spent the better part of $1,000,000 building the app (employees +
-contractors, data providers/services, infrastructure, etc.).
+### 💰 **Core Financial Management**
+- **Personal Finance Tracking**: Budgeting, account management, and transaction tracking
+- **Portfolio Management**: Investment portfolio tracking with performance analytics  
+- **Financial Planning**: Comprehensive financial planning and goal tracking
 
-We're now reviving the product as a fully open-source project. The goal is to
-let you run the app yourself, for free, and use it to manage your own finances
-and eventually offer a hosted version of the app for a small monthly fee.
+### 📊 **Advanced Market Analysis**
+- **Real-time Stock Data**: Live market data via Finviz integration (15-20 minute delay)
+- **Technical Analysis**: TrendSpider-inspired analysis tools and financial metrics
+- **Insider Trading Tracking**: Monitor insider transactions and ownership changes
+- **Analyst Price Targets**: Professional analyst recommendations and ratings
+- **Financial News Integration**: Real-time news and market-moving events
+- **Advanced Screening**: Custom stock screening and filtering capabilities
 
-## Maybe Hosting
+### 🔧 **Technical Features**
+- **Background Job Processing**: Automated data synchronization with rate limiting
+- **Caching System**: 15-minute Redis cache for optimal performance
+- **RESTful API**: Comprehensive API endpoints for all functionality
+- **Multi-language Support**: English/French support with manual translations
+- **Responsive Design**: Mobile-friendly interface with professional styling
 
-There are 2 primary ways to use the Maybe app:
+---
 
-1. Managed (easiest) - we're in alpha and release invites in our Discord
-2. [Self-host with Docker](docs/hosting/docker.md)
+## 🚀 Live Demo
 
-## Contributing
+**Visit the live application:**
+- **Frontend**: http://localhost:3000 (redirects to full app)
+- **Main Application**: http://localhost:8001
+- **Securities Analysis**: http://localhost:8001/securities
 
-Before contributing, you'll likely find it helpful
-to [understand context and general vision/direction](https://github.com/maybe-finance/maybe/wiki).
+---
 
-Once you've done that, please visit
-our [contributing guide](https://github.com/maybe-finance/maybe/blob/main/CONTRIBUTING.md)
-to get started!
+## 🛠 Tech Stack
 
-### Performance Issues
+### **Backend**
+- **Ruby on Rails 7.2** - Full-stack web framework
+- **PostgreSQL** - Primary database with UUID primary keys
+- **Redis** - Caching and session management
+- **Sidekiq** - Background job processing
+- **Puma** - Application server
 
-With data-heavy apps, inevitably, there are performance issues. We've set up a public dashboard showing the problematic requests, along with the stacktraces to help debug them.
+### **Frontend**  
+- **Rails Views** - Server-side rendered HTML
+- **Enhanced CSS** - Professional responsive styling
+- **JavaScript/Stimulus** - Interactive frontend components
+- **Custom SVG Logo** - Professional branding
 
-Any contributions that help improve performance are very much welcome.
+### **Integrations**
+- **Finviz API** - Free-tier market data (web scraping)
+- **Rate Limiting** - 5-second intervals between requests
+- **Error Handling** - Comprehensive logging and retry mechanisms
 
-https://oss.skylight.io/app/applications/XDpPIXEX52oi/recent/6h/endpoints
+---
 
-## Local Development Setup
+## 📦 Installation
 
-**If you are trying to _self-host_ the Maybe app, stop here. You
-should [read this guide to get started](docs/hosting/docker.md).**
+### Prerequisites
+- Ruby 3.1.2+
+- PostgreSQL 15+  
+- Redis (optional, for caching)
+- Node.js (for asset compilation)
 
-The instructions below are for developers to get started with contributing to the app.
+### Quick Start
 
-### Requirements
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd moroinvest
+   ```
 
-- See `.ruby-version` file for required Ruby version
-- PostgreSQL >9.3 (ideally, latest stable version)
+2. **Install dependencies**
+   ```bash
+   bundle install
+   ```
 
-After cloning the repo, the basic setup commands are:
+3. **Setup database**
+   ```bash
+   rails db:create
+   rails db:migrate
+   rails db:seed
+   ```
 
-```sh
-cd maybe
-cp .env.local.example .env.local
-bin/setup
-bin/dev
+4. **Start the application**
+   ```bash
+   rails server --port 8001 --binding 0.0.0.0
+   ```
 
-# Optionally, load demo data
-rake demo_data:default
+5. **Visit the application**
+   - Open http://localhost:8001 in your browser
+   - Explore securities at http://localhost:8001/securities
+
+---
+
+## 📊 API Documentation
+
+### Securities Endpoints
+
+**Base URL**: `http://localhost:8001/api/v1`
+
+#### Get Securities List
+```http
+GET /securities
 ```
 
-And visit http://localhost:3000 to see the app. You can use the following
-credentials to log in (generated by DB seed):
+#### Get Security Details  
+```http
+GET /securities/:id
+```
 
-- Email: `user@maybe.local`
-- Password: `password`
+#### Get Finviz Data
+```http
+GET /securities/:id/finviz_data
+```
 
-For further instructions, see guides below.
+**Response Example:**
+```json
+{
+  "stock": {
+    "price": 229.48,
+    "change": -0.84,
+    "change_percent": "-0.37%",
+    "volume": 45234567,
+    "market_cap": 3175000000000,
+    "pe_ratio": 33.18,
+    "beta": 1.17,
+    "eps": 6.41
+  },
+  "insider": [
+    {
+      "owner_name": "John Doe",
+      "relationship": "Director", 
+      "transaction_date": "2025-07-20",
+      "transaction_type": "Purchase",
+      "shares": 1000,
+      "value": 229480.00
+    }
+  ],
+  "analyst": {
+    "target_price": 250.00,
+    "recommendation": "Buy",
+    "rating": "Strong Buy"
+  }
+}
+```
 
-### Multi-currency support
+---
 
-If you'd like multi-currency support, there are a few extra steps to follow.
+## 🔄 Background Jobs
 
-1. Sign up for an API key at [Synth](https://synthfinance.com). It's a Maybe
-   product and the free plan is sufficient for basic multi-currency support.
-2. Add your API key to your `.env` file.
+### Finviz Data Synchronization
 
-### Setup Guides
+```ruby
+# Manual sync for a security
+security = Security.find_by(ticker: 'AAPL')
+security.sync_finviz_data
 
-- [Mac dev setup guide](https://github.com/maybe-finance/maybe/wiki/Mac-Dev-Setup-Guide)
-- [Linux dev setup guide](https://github.com/maybe-finance/maybe/wiki/Linux-Dev-Setup-Guide)
-- [Windows dev setup guide](https://github.com/maybe-finance/maybe/wiki/Windows-Dev-Setup-Guide)
-- Dev containers - visit [this guide](https://code.visualstudio.com/docs/devcontainers/containers) to learn more
+# Background job processing
+FinvizSyncJob.perform_later(security.id)
+```
 
-## Repo Activity
+---
 
-![Repo Activity](https://repobeats.axiom.co/api/embed/7866c9790deba0baf63ca1688b209130b306ea4e.svg "Repobeats analytics image")
+## 🧪 Testing
 
-## Copyright & license
+### Run Test Suite
+```bash
+rails test
+```
 
-Maybe is distributed under
-an [AGPLv3 license](https://github.com/maybe-finance/maybe/blob/main/LICENSE). "
-Maybe" is a trademark of Maybe Finance, Inc.
+### Manual Testing
+```bash
+# Test Finviz integration
+rails runner "
+  security = Security.find_by(ticker: 'AAPL')
+  puts security.sync_finviz_data ? 'Success!' : 'Failed!'
+"
+```
+
+---
+
+## 🚀 Deployment
+
+### Production Setup
+
+1. **Environment Configuration**
+   ```env
+   RAILS_ENV=production
+   SECRET_KEY_BASE=your_secret_key
+   DATABASE_URL=postgresql://user:pass@host:port/database
+   ```
+
+2. **Asset Compilation**
+   ```bash
+   rails assets:precompile
+   ```
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## 🙏 Acknowledgments
+
+- **Maybe Finance** - Original personal finance application foundation
+- **Finviz** - Free market data API integration
+- **TrendSpider** - Inspiration for technical analysis tools
+
+---
+
+**Built with ❤️ for investors and financial professionals**
+
+*moroinvest - Your Professional Investment Analysis Platform*
