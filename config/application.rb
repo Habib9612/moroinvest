@@ -41,5 +41,9 @@ module Maybe
 
     # Enable Rack::Attack middleware for API rate limiting
     config.middleware.use Rack::Attack
+    
+    # Allow preview system to display the app in iframe
+    config.force_ssl = false
+    config.ssl_options = { redirect: false }
   end
 end
