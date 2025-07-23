@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <title>Maybe Finance Pro - Advanced Financial Analysis</title>
+  <meta name="description" content="TrendSpider-inspired market analysis with free Finviz integration. Get comprehensive stock data, insider trading insights, analyst targets, and real-time news." />
+  
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  
+  <%= stylesheet_link_tag "/enhanced-styles.css", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+  
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+
+<body>
+  <div id="notification-tray" class="fixed z-50 top-6 left-1/2 transform -translate-x-1/2 w-full max-w-md px-4">
+    <%= render_flash_notifications if respond_to?(:render_flash_notifications) %>
+  </div>
+
+  <%= yield %>
+</body>
+</html>
