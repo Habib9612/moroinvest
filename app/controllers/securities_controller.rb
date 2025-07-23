@@ -3,6 +3,9 @@ class SecuritiesController < ApplicationController
   
   # Allow public access to securities for demo purposes
   skip_authentication only: [:index, :show, :finviz_data]
+  
+  # Allow iframe embedding for preview systems
+  before_action :allow_iframe_embedding, only: [:index, :show]
 
   def index
     if params[:q].present?
