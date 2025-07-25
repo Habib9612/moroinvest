@@ -1,100 +1,107 @@
 [
   {
-    "test": "Server Health Check",
+    "test": "Health Check",
     "status": "PASS",
-    "message": "Rails server is running",
-    "timestamp": "2025-07-23T16:22:34.343101",
+    "message": "FastAPI server is healthy",
+    "timestamp": "2025-07-25T15:04:49.307934",
     "details": null
   },
   {
-    "test": "Authentication",
+    "test": "Securities Index",
     "status": "PASS",
-    "message": "Successfully authenticated",
-    "timestamp": "2025-07-23T16:22:34.986390",
-    "details": null
-  },
-  {
-    "test": "Securities Index (Web)",
-    "status": "PASS",
-    "message": "Securities index page loads successfully",
-    "timestamp": "2025-07-23T16:22:35.067744",
+    "message": "Retrieved 10 securities",
+    "timestamp": "2025-07-25T15:04:49.351565",
     "details": null
   },
   {
     "test": "Security Show (AAPL)",
     "status": "PASS",
-    "message": "Security AAPL page loads successfully",
-    "timestamp": "2025-07-23T16:22:35.686497",
+    "message": "Retrieved security: Apple Inc.",
+    "timestamp": "2025-07-25T15:04:49.856404",
     "details": null
   },
   {
     "test": "Finviz Data (AAPL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:22:36.259621",
-    "details": "Stock price: 229.48"
+    "timestamp": "2025-07-25T15:04:50.360645",
+    "details": "Stock price: 214.55"
   },
   {
     "test": "Sync Finviz (AAPL)",
     "status": "PASS",
-    "message": "Finviz sync successful: Finviz data synchronized successfully",
-    "timestamp": "2025-07-23T16:22:42.399544",
+    "message": "Finviz sync successful: Successfully synced data for AAPL",
+    "timestamp": "2025-07-25T15:04:51.115634",
     "details": null
   },
   {
     "test": "API Securities Index",
     "status": "PASS",
-    "message": "API returned 3 securities",
-    "timestamp": "2025-07-23T16:22:42.971952",
+    "message": "API returned 10 securities",
+    "timestamp": "2025-07-25T15:04:51.619493",
     "details": null
   },
   {
     "test": "API Finviz Data (AAPL)",
     "status": "PASS",
     "message": "API Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:22:43.559699",
+    "timestamp": "2025-07-25T15:04:52.123779",
     "details": null
   },
   {
     "test": "Error Handling",
-    "status": "FAIL",
-    "message": "Expected 404, got 200",
-    "timestamp": "2025-07-23T16:22:44.218303",
+    "status": "PASS",
+    "message": "Properly handles non-existent security",
+    "timestamp": "2025-07-25T15:04:52.627488",
     "details": null
   },
   {
-    "test": "Database Relationships",
+    "test": "Multiple Securities Test",
     "status": "PASS",
-    "message": "All test securities accessible",
-    "timestamp": "2025-07-23T16:22:44.940958",
+    "message": "Successfully tested 10/10 securities",
+    "timestamp": "2025-07-25T15:04:55.162860",
     "details": null
   },
   {
     "test": "Finviz Data (MSFT)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:22:45.519481",
-    "details": "Stock price: 549.26"
+    "timestamp": "2025-07-25T15:04:55.866384",
+    "details": "Stock price: 512.87"
   },
   {
     "test": "Security Show (MSFT)",
     "status": "PASS",
-    "message": "Security MSFT page loads successfully",
-    "timestamp": "2025-07-23T16:22:46.102532",
+    "message": "Retrieved security: Microsoft Corporation",
+    "timestamp": "2025-07-25T15:04:56.369925",
     "details": null
   },
   {
     "test": "Finviz Data (GOOGL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-23T16:22:46.680110",
-    "details": "Stock price: 204.68"
+    "timestamp": "2025-07-25T15:04:57.130850",
+    "details": "Stock price: 192.97"
   },
   {
     "test": "Security Show (GOOGL)",
     "status": "PASS",
-    "message": "Security GOOGL page loads successfully",
-    "timestamp": "2025-07-23T16:22:47.259878",
+    "message": "Retrieved security: Alphabet Inc.",
+    "timestamp": "2025-07-25T15:04:57.634355",
+    "details": null
+  },
+  {
+    "test": "Finviz Data (TSLA)",
+    "status": "PASS",
+    "message": "Finviz data retrieved successfully",
+    "timestamp": "2025-07-25T15:04:58.350843",
+    "details": "Stock price: 313.71"
+  },
+  {
+    "test": "Security Show (TSLA)",
+    "status": "PASS",
+    "message": "Retrieved security: Tesla Inc.",
+    "timestamp": "2025-07-25T15:04:58.854608",
     "details": null
   }
 ]
