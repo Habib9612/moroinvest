@@ -119,6 +119,7 @@ test_plan:
     - "Sync endpoints"
     - "API v1 endpoints"
     - "Multiple securities testing"
+    - "Frontend integration"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
