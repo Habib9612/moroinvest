@@ -17,8 +17,11 @@ class MoroinvestBackendTester:
         self.test_results = []
         self.session = requests.Session()
         
-        # Test securities that should exist in the database
-        self.test_securities = ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "NVDA", "META", "NFLX", "SPY", "QQQ"]
+        # Test securities that should exist in the database (including crypto and ETFs)
+        self.test_securities = ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "NVDA", "META", "NFLX", "SPY", "QQQ", "BTC", "ETH", "ADA", "DOT", "LINK"]
+        self.crypto_securities = ["BTC", "ETH", "ADA", "DOT", "LINK"]
+        self.stock_securities = ["AAPL", "MSFT", "GOOGL", "TSLA"]
+        self.etf_securities = ["SPY", "QQQ"]
         
     def log_test(self, test_name, status, message="", details=None):
         """Log test results"""
