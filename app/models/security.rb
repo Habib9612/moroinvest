@@ -30,6 +30,18 @@ class Security < ApplicationRecord
     finviz_data.order(synced_at: :desc).first
   end
 
+  def crypto?
+    asset_type == 'crypto'
+  end
+
+  def stock?
+    asset_type == 'stock'
+  end
+
+  def etf?
+    asset_type == 'etf'
+  end
+
   def sync_finviz_data
     service = FinvizService.new(ticker)
     data = service.fetch_all_data
@@ -101,6 +113,38 @@ class Security < ApplicationRecord
   rescue => e
     Rails.logger.error "Failed to sync Finviz data for #{ticker}: #{e.message}"
     false
+  end
+
+  def sync_crypto_data
+    return false unless crypto?
+    
+    service = CryptoService.new(ticker)
+    data = service.fetch_crypto_data
+    
+    return false unless data
+
+    ActiveRecord::Base.transaction do
+      # Update or create finviz data record with crypto data
+      finviz_record = finviz_data.first_or_initialize
+      finviz_record.update!(
+        price: data[:price],
+        change: data[:change],
+        change_percent: data[:change_percent],
+        volume: data[:volume],
+        market_cap: data[:market_cap],
+        synced_at: data[:timestamp]
+      )
+    end
+
+    true
+  rescue => e
+    Rails.logger.error "Failed to sync crypto data for #{ticker}: #{e.message}"
+    false
+  end
+
+  def calculate_technical_indicators
+    service = TechnicalAnalysisService.new(self)
+    service.calculate_indicators
   end
 
   def to_combobox_option
