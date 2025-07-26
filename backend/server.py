@@ -400,8 +400,12 @@ async def get_securities(
         securities = []
         async for doc in cursor:
             doc['id'] = str(doc['_id'])
-            if '_id' in doc:
-                del doc['_id']
+            del doc['_id']
+            # Convert datetime objects to strings
+            if 'created_at' in doc:
+                doc['created_at'] = doc['created_at'].isoformat()
+            if 'updated_at' in doc:
+                doc['updated_at'] = doc['updated_at'].isoformat()
             securities.append(doc)
         
         return securities
