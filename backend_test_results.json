@@ -3,210 +3,210 @@
     "test": "Health Check",
     "status": "PASS",
     "message": "FastAPI server is healthy",
-    "timestamp": "2025-07-26T17:12:42.581119",
+    "timestamp": "2025-07-26T17:14:19.442844",
     "details": null
   },
   {
     "test": "Securities Index",
     "status": "PASS",
     "message": "Retrieved 20 securities",
-    "timestamp": "2025-07-26T17:12:42.625373",
+    "timestamp": "2025-07-26T17:14:19.487352",
     "details": null
   },
   {
     "test": "Security Show (AAPL)",
     "status": "PASS",
     "message": "Retrieved security: Apple Inc.",
-    "timestamp": "2025-07-26T17:12:43.129461",
+    "timestamp": "2025-07-26T17:14:19.991304",
     "details": null
   },
   {
     "test": "Crypto Filter",
     "status": "PASS",
     "message": "Retrieved 15 crypto securities",
-    "timestamp": "2025-07-26T17:12:43.634142",
+    "timestamp": "2025-07-26T17:14:20.496043",
     "details": null
   },
   {
     "test": "Stock Filter",
     "status": "PASS",
     "message": "Retrieved 18 stock securities",
-    "timestamp": "2025-07-26T17:12:43.678341",
+    "timestamp": "2025-07-26T17:14:20.540379",
     "details": null
   },
   {
     "test": "ETF Filter",
     "status": "PASS",
     "message": "Retrieved 7 etf securities",
-    "timestamp": "2025-07-26T17:12:43.722299",
+    "timestamp": "2025-07-26T17:14:20.584309",
     "details": null
   },
   {
     "test": "Crypto Endpoint",
     "status": "PASS",
     "message": "Retrieved 15 crypto securities",
-    "timestamp": "2025-07-26T17:12:44.226585",
+    "timestamp": "2025-07-26T17:14:21.088801",
     "details": null
   },
   {
     "test": "Finviz Data (AAPL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:45.171041",
+    "timestamp": "2025-07-26T17:14:21.593624",
     "details": "Stock price: 213.88"
   },
   {
     "test": "Crypto Data (BTC)",
     "status": "PASS",
     "message": "Crypto data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:45.804813",
+    "timestamp": "2025-07-26T17:14:22.097531",
     "details": "Crypto price: N/A"
   },
   {
     "test": "Technical Analysis (AAPL)",
     "status": "WARN",
     "message": "No price history found for AAPL",
-    "timestamp": "2025-07-26T17:12:46.308690",
+    "timestamp": "2025-07-26T17:14:22.601546",
     "details": null
   },
   {
     "test": "Basic Screening",
-    "status": "FAIL",
-    "message": "HTTP 500: Internal Server Error",
-    "timestamp": "2025-07-26T17:12:46.815920",
+    "status": "PASS",
+    "message": "Screening returned 40 results",
+    "timestamp": "2025-07-26T17:14:23.106795",
     "details": null
   },
   {
     "test": "Stock Screening",
-    "status": "FAIL",
-    "message": "Request failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "timestamp": "2025-07-26T17:12:46.820142",
+    "status": "PASS",
+    "message": "Screening returned 18 results",
+    "timestamp": "2025-07-26T17:14:23.151326",
     "details": null
   },
   {
     "test": "Crypto Screening",
     "status": "PASS",
     "message": "Screening returned 15 results",
-    "timestamp": "2025-07-26T17:12:46.825509",
+    "timestamp": "2025-07-26T17:14:23.195318",
     "details": null
   },
   {
     "test": "Technology Sector Screening",
-    "status": "FAIL",
-    "message": "HTTP 500: Internal Server Error",
-    "timestamp": "2025-07-26T17:12:46.831412",
+    "status": "PASS",
+    "message": "Screening returned 11 results",
+    "timestamp": "2025-07-26T17:14:23.239295",
     "details": null
   },
   {
     "test": "Market Cap Screening",
     "status": "PASS",
-    "message": "Screening returned 0 results",
-    "timestamp": "2025-07-26T17:12:46.837545",
+    "message": "Screening returned 40 results",
+    "timestamp": "2025-07-26T17:14:23.284430",
     "details": null
   },
   {
     "test": "Sync Finviz (AAPL)",
     "status": "PASS",
     "message": "Finviz sync successful: Successfully synced data for AAPL",
-    "timestamp": "2025-07-26T17:12:47.704974",
+    "timestamp": "2025-07-26T17:14:24.301988",
     "details": null
   },
   {
     "test": "API Securities Index",
-    "status": "FAIL",
-    "message": "HTTP 500: {\"detail\":\"Internal server error\"}",
-    "timestamp": "2025-07-26T17:12:48.207290",
+    "status": "PASS",
+    "message": "API returned 20 securities",
+    "timestamp": "2025-07-26T17:14:24.806429",
     "details": null
   },
   {
     "test": "API Finviz Data (AAPL)",
     "status": "PASS",
     "message": "API Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:48.711690",
+    "timestamp": "2025-07-26T17:14:25.310940",
     "details": null
   },
   {
     "test": "Error Handling - Invalid Ticker",
     "status": "PASS",
     "message": "Correctly returns 404 for invalid ticker",
-    "timestamp": "2025-07-26T17:12:49.215428",
+    "timestamp": "2025-07-26T17:14:25.814577",
     "details": null
   },
   {
     "test": "Multiple Securities Test",
     "status": "PASS",
     "message": "Successfully tested 15/15 securities",
-    "timestamp": "2025-07-26T17:12:52.769668",
+    "timestamp": "2025-07-26T17:14:29.370118",
     "details": null
   },
   {
     "test": "Finviz Data (AAPL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:53.274306",
+    "timestamp": "2025-07-26T17:14:29.874697",
     "details": "Stock price: 213.88"
   },
   {
     "test": "Technical Analysis (AAPL)",
     "status": "WARN",
     "message": "No price history found for AAPL",
-    "timestamp": "2025-07-26T17:12:53.778083",
+    "timestamp": "2025-07-26T17:14:30.378428",
     "details": null
   },
   {
     "test": "Finviz Data (MSFT)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:54.755984",
+    "timestamp": "2025-07-26T17:14:30.882922",
     "details": "Stock price: 513.71"
   },
   {
     "test": "Technical Analysis (MSFT)",
     "status": "WARN",
     "message": "No price history found for MSFT",
-    "timestamp": "2025-07-26T17:12:55.259597",
+    "timestamp": "2025-07-26T17:14:31.386766",
     "details": null
   },
   {
     "test": "Finviz Data (GOOGL)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:56.248303",
+    "timestamp": "2025-07-26T17:14:31.891402",
     "details": "Stock price: 193.18"
   },
   {
     "test": "Technical Analysis (GOOGL)",
     "status": "WARN",
     "message": "No price history found for GOOGL",
-    "timestamp": "2025-07-26T17:12:56.752150",
+    "timestamp": "2025-07-26T17:14:32.395219",
     "details": null
   },
   {
     "test": "Finviz Data (TSLA)",
     "status": "PASS",
     "message": "Finviz data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:57.655567",
+    "timestamp": "2025-07-26T17:14:32.899614",
     "details": "Stock price: 316.06"
   },
   {
     "test": "Technical Analysis (TSLA)",
     "status": "WARN",
     "message": "No price history found for TSLA",
-    "timestamp": "2025-07-26T17:12:58.159322",
+    "timestamp": "2025-07-26T17:14:33.403516",
     "details": null
   },
   {
     "test": "Crypto Data (BTC)",
     "status": "PASS",
     "message": "Crypto data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:58.662902",
+    "timestamp": "2025-07-26T17:14:33.907252",
     "details": "Crypto price: N/A"
   },
   {
     "test": "Crypto Data (ETH)",
     "status": "PASS",
     "message": "Crypto data retrieved successfully",
-    "timestamp": "2025-07-26T17:12:59.298968",
+    "timestamp": "2025-07-26T17:14:34.410904",
     "details": "Crypto price: N/A"
   }
 ]
