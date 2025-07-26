@@ -182,12 +182,28 @@ Rails.application.routes.draw do
   resources :other_assets, only: %i[new create edit update]
   resources :other_liabilities, only: %i[new create edit update]
 
-  resources :securities, only: [:index, :show] do
+  # Securities routes
+  resources :securities do
     member do
       get :finviz_data
       post :sync_finviz
+      get :crypto_data
+      post :sync_crypto
+      get :technical_analysis
+    end
+    
+    collection do
+      get :screening
     end
   end
+  
+  # Ticker-based routes for convenience
+  get '/s/:ticker', to: 'securities#show', as: 'security_ticker'
+  get '/s/:ticker/finviz_data', to: 'securities#finviz_data'
+  post '/s/:ticker/sync_finviz', to: 'securities#sync_finviz'
+  get '/s/:ticker/crypto_data', to: 'securities#crypto_data'
+  post '/s/:ticker/sync_crypto', to: 'securities#sync_crypto'
+  get '/s/:ticker/technical_analysis', to: 'securities#technical_analysis'
 
   resources :invite_codes, only: %i[index create]
 
