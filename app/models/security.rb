@@ -12,8 +12,13 @@ class Security < ApplicationRecord
 
   validates :ticker, presence: true
   validates :ticker, uniqueness: { scope: :exchange_operating_mic, case_sensitive: false }
+  validates :asset_type, inclusion: { in: %w[stock crypto etf commodity] }
 
   scope :online, -> { where(offline: false) }
+  scope :stocks, -> { where(asset_type: 'stock') }
+  scope :crypto, -> { where(asset_type: 'crypto') }
+  scope :etfs, -> { where(asset_type: 'etf') }
+  scope :commodities, -> { where(asset_type: 'commodity') }
 
   def current_price
     @current_price ||= find_or_fetch_price
