@@ -35,6 +35,7 @@ function App() {
   const [showScreening, setShowScreening] = useState(false);
   const [language, setLanguage] = useState('en');
   const [expandedCharts, setExpandedCharts] = useState({});
+  const [chartType, setChartType] = useState('basic'); // 'basic' or 'advanced'
 
   // Translations
   const translations = {
