@@ -485,22 +485,41 @@ class MoroinvestBackendTester:
         
         # Run all tests
         tests = [
+            # Basic endpoints
             self.test_securities_index,
             lambda: self.test_security_show("AAPL"),
+            
+            # Asset type filtering
+            self.test_securities_filtering,
+            self.test_crypto_endpoint,
+            
+            # Data endpoints
             lambda: self.test_finviz_data_endpoint("AAPL"),
+            lambda: self.test_crypto_data_endpoint("BTC"),
+            lambda: self.test_technical_analysis_endpoint("AAPL"),
+            
+            # Advanced features
+            self.test_advanced_screening,
             lambda: self.test_sync_finviz_endpoint("AAPL"),
+            
+            # API v1 endpoints
             self.test_api_securities_index,
             lambda: self.test_api_finviz_data("AAPL"),
+            
+            # Error handling
             self.test_error_handling,
             self.test_multiple_securities,
         ]
         
-        # Test additional securities
-        for ticker in ["MSFT", "GOOGL", "TSLA"]:
+        # Test additional securities for different asset types
+        for ticker in self.stock_securities:
             tests.extend([
                 lambda t=ticker: self.test_finviz_data_endpoint(t),
-                lambda t=ticker: self.test_security_show(t),
+                lambda t=ticker: self.test_technical_analysis_endpoint(t),
             ])
+        
+        for ticker in self.crypto_securities[:2]:  # Test first 2 crypto
+            tests.append(lambda t=ticker: self.test_crypto_data_endpoint(t))
         
         passed = 0
         failed = 0
