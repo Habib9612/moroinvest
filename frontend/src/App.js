@@ -53,6 +53,8 @@ function App() {
       getMarketData: 'Get Market Data',
       getCryptoData: 'Get Crypto Data',
       getTechnicalAnalysis: 'Get Technical Analysis',
+      showChart: 'Show Chart',
+      hideChart: 'Hide Chart',
       refreshData: 'Refresh Data',
       syncing: 'Syncing...',
       loading: 'Loading...',
