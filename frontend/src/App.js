@@ -554,9 +554,10 @@ function App() {
                   
                   {security.asset_type === 'crypto' && (
                     <button
-                      className="btn btn-secondary"
+                      className="btn btn-accent"
                       onClick={() => fetchCryptoData(security.ticker)}
                       disabled={loadingCrypto[security.ticker]}
+                      style={{background: '#7c3aed'}}
                     >
                       {loadingCrypto[security.ticker] ? t.loading : t.getCryptoData}
                     </button>
@@ -567,8 +568,21 @@ function App() {
                       className="btn btn-accent"
                       onClick={() => fetchTechnicalData(security.ticker)}
                       disabled={loadingTechnical[security.ticker]}
+                      style={{background: '#0ea5e9'}}
                     >
                       {loadingTechnical[security.ticker] ? t.loading : t.getTechnicalAnalysis}
+                    </button>
+                  )}
+                  
+                  {(!finvizData[security.ticker]?.synced_at || 
+                    new Date(finvizData[security.ticker].synced_at) < new Date(Date.now() - 15 * 60 * 1000)) && (
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => syncFinvizData(security.ticker)}
+                      disabled={loadingFinviz[security.ticker]}
+                      style={{background: '#059669'}}
+                    >
+                      {loadingFinviz[security.ticker] ? t.syncing : t.refreshData}
                     </button>
                   )}
                 </div>
