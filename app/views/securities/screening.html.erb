@@ -1,0 +1,294 @@
+<div class="main-header">
+  <div class="header-container">
+    <a href="/" class="logo">
+      <img src="/moroinvest-logo.svg" alt="moroinvest" style="height: 40px; width: 40px; margin-right: 10px; vertical-align: middle;">
+      moroinvest
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/securities">Securities</a></li>
+        <li><a href="/securities/screening" class="active">Advanced Screening</a></li>
+        <li><a href="/sessions/new">Sign In</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="container" style="padding: 2rem; min-height: 80vh;">
+  <div class="text-center mb-4">
+    <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #1e293b;">Advanced Securities Screening</h1>
+    <p style="font-size: 1.1rem; color: #64748b; max-width: 600px; margin: 0 auto;">
+      Filter and discover securities based on advanced financial metrics, technical indicators, and market data.
+    </p>
+  </div>
+  
+  <!-- Advanced Screening Form -->
+  <div class="screening-form" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+    <%= form_with url: screening_securities_path, method: :get, local: true, class: "screening-form-content" do |form| %>
+      <div class="form-section">
+        <h3 style="margin-bottom: 1rem; color: #1e293b; font-size: 1.2rem;">Basic Filters</h3>
+        <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Search</label>
+            <%= form.text_field :q, placeholder: "Search by ticker or name...", value: params[:q], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Country</label>
+            <%= form.select :country_code, [["All Countries", ""], ["United States", "US"], ["Canada", "CA"], ["United Kingdom", "GB"]], 
+                { selected: params[:country_code] }, { class: "form-control" } %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Asset Type</label>
+            <%= form.select :asset_type, [["All Types", ""], ["Stocks", "stock"], ["Crypto", "crypto"], ["ETFs", "etf"], ["Commodities", "commodity"]], 
+                { selected: params[:asset_type] }, { class: "form-control" } %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Sector</label>
+            <%= form.text_field :sector, placeholder: "e.g., Technology", value: params[:sector], class: "form-control" %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <h3 style="margin-bottom: 1rem; color: #1e293b; font-size: 1.2rem;">Financial Metrics</h3>
+        <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Min Market Cap</label>
+            <%= form.number_field :min_market_cap, placeholder: "e.g., 1000000000", value: params[:min_market_cap], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Max Market Cap</label>
+            <%= form.number_field :max_market_cap, placeholder: "e.g., 100000000000", value: params[:max_market_cap], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Min P/E Ratio</label>
+            <%= form.number_field :min_pe_ratio, step: 0.1, placeholder: "e.g., 5", value: params[:min_pe_ratio], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Max P/E Ratio</label>
+            <%= form.number_field :max_pe_ratio, step: 0.1, placeholder: "e.g., 30", value: params[:max_pe_ratio], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Min Volume</label>
+            <%= form.number_field :min_volume, placeholder: "e.g., 1000000", value: params[:min_volume], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Max Volume</label>
+            <%= form.number_field :max_volume, placeholder: "e.g., 100000000", value: params[:max_volume], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Min Beta</label>
+            <%= form.number_field :min_beta, step: 0.1, placeholder: "e.g., 0.5", value: params[:min_beta], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Max Beta</label>
+            <%= form.number_field :max_beta, step: 0.1, placeholder: "e.g., 2.0", value: params[:max_beta], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Min EPS</label>
+            <%= form.number_field :min_eps, step: 0.01, placeholder: "e.g., 1.0", value: params[:min_eps], class: "form-control" %>
+          </div>
+          
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Max EPS</label>
+            <%= form.number_field :max_eps, step: 0.01, placeholder: "e.g., 10.0", value: params[:max_eps], class: "form-control" %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <h3 style="margin-bottom: 1rem; color: #1e293b; font-size: 1.2rem;">Options</h3>
+        <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div class="form-group">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Results Limit</label>
+            <%= form.select :limit, [["25 Results", 25], ["50 Results", 50], ["100 Results", 100], ["200 Results", 200]], 
+                { selected: params[:limit] || 50 }, { class: "form-control" } %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-actions" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <%= form.submit "Apply Filters", class: "btn btn-primary", style: "padding: 0.75rem 2rem; font-size: 1rem;" %>
+        <%= link_to "Clear All", screening_securities_path, class: "btn btn-secondary", style: "padding: 0.75rem 2rem; font-size: 1rem;" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Results Section -->
+  <% if @results.present? %>
+    <div class="screening-results" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h2 style="margin-bottom: 1.5rem; color: #1e293b;">Screening Results (<%= @results.count %>)</h2>
+      
+      <div class="results-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+        <% @results.each do |result| %>
+          <% security = result[:security] %>
+          <% finviz_data = result[:finviz_data] %>
+          <% technical_indicators = result[:technical_indicators] %>
+          <% score = result[:score] %>
+          
+          <div class="result-card" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; background: #f8fafc;">
+            <div class="result-header" style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+              <div>
+                <h3 style="margin: 0; color: #1e293b; font-size: 1.2rem;"><%= security.ticker %></h3>
+                <p style="margin: 0; color: #64748b; font-size: 0.9rem;"><%= security.name %></p>
+                <span style="display: inline-block; padding: 0.25rem 0.5rem; background: #e0e7ff; color: #3730a3; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem;">
+                  <%= security.asset_type&.upcase || 'STOCK' %>
+                </span>
+              </div>
+              <div style="text-align: right;">
+                <div style="background: #059669; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                  Score: <%= score %>
+                </div>
+              </div>
+            </div>
+            
+            <% if finviz_data %>
+              <div class="result-metrics" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                <div class="metric">
+                  <span style="color: #64748b; font-size: 0.8rem;">Price:</span>
+                  <span style="font-weight: 600;">$<%= number_with_precision(finviz_data.price, precision: 2) if finviz_data.price %></span>
+                </div>
+                <div class="metric">
+                  <span style="color: #64748b; font-size: 0.8rem;">Market Cap:</span>
+                  <span style="font-weight: 600;">$<%= number_to_human(finviz_data.market_cap, precision: 1) if finviz_data.market_cap %></span>
+                </div>
+                <div class="metric">
+                  <span style="color: #64748b; font-size: 0.8rem;">P/E:</span>
+                  <span style="font-weight: 600;"><%= number_with_precision(finviz_data.pe_ratio, precision: 2) if finviz_data.pe_ratio %></span>
+                </div>
+                <div class="metric">
+                  <span style="color: #64748b; font-size: 0.8rem;">Beta:</span>
+                  <span style="font-weight: 600;"><%= number_with_precision(finviz_data.beta, precision: 2) if finviz_data.beta %></span>
+                </div>
+              </div>
+            <% end %>
+            
+            <% if technical_indicators %>
+              <div class="technical-indicators" style="margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: 6px; border: 1px solid #e2e8f0;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #1e293b; font-size: 0.9rem;">Technical Indicators</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.8rem;">
+                  <div>
+                    <span style="color: #64748b;">SMA 20:</span>
+                    <span style="font-weight: 600;"><%= technical_indicators[:sma_20]&.round(2) || 'N/A' %></span>
+                  </div>
+                  <div>
+                    <span style="color: #64748b;">SMA 50:</span>
+                    <span style="font-weight: 600;"><%= technical_indicators[:sma_50]&.round(2) || 'N/A' %></span>
+                  </div>
+                  <div>
+                    <span style="color: #64748b;">RSI:</span>
+                    <span style="font-weight: 600;"><%= technical_indicators[:rsi]&.round(2) || 'N/A' %></span>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+            
+            <div class="result-actions" style="display: flex; gap: 0.5rem;">
+              <%= link_to "View Details", security_path(security), class: "btn btn-primary", style: "flex: 1; padding: 0.5rem; font-size: 0.9rem; text-align: center;" %>
+              <%= link_to "Analysis", security_path(security), class: "btn btn-secondary", style: "flex: 1; padding: 0.5rem; font-size: 0.9rem; text-align: center;" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% elsif params[:q].present? || params[:min_market_cap].present? || params[:max_market_cap].present? || params[:min_pe_ratio].present? || params[:max_pe_ratio].present? %>
+    <div class="no-results" style="text-align: center; padding: 4rem 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+      <h3 style="margin-bottom: 1rem; color: #1e293b;">No Results Found</h3>
+      <p style="color: #64748b; margin-bottom: 2rem;">Try adjusting your screening criteria or broadening your search parameters.</p>
+      <%= link_to "Reset Filters", screening_securities_path, class: "btn btn-primary" %>
+    </div>
+  <% else %>
+    <div class="screening-help" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h3 style="margin-bottom: 1rem; color: #1e293b;">How to Use Advanced Screening</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div>
+          <h4 style="color: #059669; margin-bottom: 0.5rem;">📊 Financial Metrics</h4>
+          <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5;">
+            Filter securities by market cap, P/E ratio, volume, beta, and EPS to find companies that match your investment criteria.
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #0ea5e9; margin-bottom: 0.5rem;">🎯 Technical Analysis</h4>
+          <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5;">
+            Use technical indicators like RSI, moving averages, and MACD to identify securities with favorable technical patterns.
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #7c3aed; margin-bottom: 0.5rem;">🌍 Multi-Asset Support</h4>
+          <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5;">
+            Screen across different asset types including stocks, crypto, ETFs, and commodities with specialized filters for each.
+          </p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<footer class="main-footer">
+  <div class="footer-container">
+    <p>&copy; 2025 moroinvest. Professional investment analysis platform with advanced market research capabilities.</p>
+  </div>
+</footer>
+
+<style>
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-section {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.nav-links .active {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.result-card {
+  transition: all 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+</style>
