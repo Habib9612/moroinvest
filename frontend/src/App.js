@@ -58,6 +58,8 @@ function App() {
       getTechnicalAnalysis: 'Get Technical Analysis',
       showChart: 'Show Chart',
       hideChart: 'Hide Chart',
+      basicChart: 'Basic Chart',
+      advancedChart: 'Advanced Chart',
       refreshData: 'Refresh Data',
       syncing: 'Syncing...',
       loading: 'Loading...',
