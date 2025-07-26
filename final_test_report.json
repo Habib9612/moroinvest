@@ -1,0 +1,102 @@
+{
+  "timestamp": "2025-07-26T17:24:15.036968",
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "warned": 0,
+    "total": 15,
+    "success_rate": 100.0
+  },
+  "results": [
+    {
+      "test": "Backend Health",
+      "status": "PASS",
+      "details": "Backend is healthy",
+      "timestamp": "2025-07-26T17:24:14.552828"
+    },
+    {
+      "test": "Securities API",
+      "status": "PASS",
+      "details": "Retrieved 20 securities",
+      "timestamp": "2025-07-26T17:24:14.557347"
+    },
+    {
+      "test": "Stock Support",
+      "status": "PASS",
+      "details": "Found 18 stock securities",
+      "timestamp": "2025-07-26T17:24:14.561291"
+    },
+    {
+      "test": "Crypto Support",
+      "status": "PASS",
+      "details": "Found 15 crypto securities",
+      "timestamp": "2025-07-26T17:24:14.565113"
+    },
+    {
+      "test": "Etf Support",
+      "status": "PASS",
+      "details": "Found 7 etf securities",
+      "timestamp": "2025-07-26T17:24:14.568433"
+    },
+    {
+      "test": "Finviz Integration",
+      "status": "PASS",
+      "details": "Retrieved stock data, price: 213.88",
+      "timestamp": "2025-07-26T17:24:14.572084"
+    },
+    {
+      "test": "Crypto Integration",
+      "status": "PASS",
+      "details": "Retrieved crypto data",
+      "timestamp": "2025-07-26T17:24:14.575172"
+    },
+    {
+      "test": "Technical Analysis",
+      "status": "PASS",
+      "details": "Indicators: SMA-20, SMA-50, RSI, Bollinger",
+      "timestamp": "2025-07-26T17:24:14.580228"
+    },
+    {
+      "test": "Screening - Basic screening",
+      "status": "PASS",
+      "details": "Found 40 results",
+      "timestamp": "2025-07-26T17:24:14.584706"
+    },
+    {
+      "test": "Screening - Stock screening",
+      "status": "PASS",
+      "details": "Found 18 results",
+      "timestamp": "2025-07-26T17:24:14.588705"
+    },
+    {
+      "test": "Screening - Crypto screening",
+      "status": "PASS",
+      "details": "Found 15 results",
+      "timestamp": "2025-07-26T17:24:14.592600"
+    },
+    {
+      "test": "Screening - Sector screening",
+      "status": "PASS",
+      "details": "Found 11 results",
+      "timestamp": "2025-07-26T17:24:14.596477"
+    },
+    {
+      "test": "Frontend Health",
+      "status": "PASS",
+      "details": "Frontend is serving correctly",
+      "timestamp": "2025-07-26T17:24:14.600374"
+    },
+    {
+      "test": "API v1 Compatibility",
+      "status": "PASS",
+      "details": "v1 API returned 20 securities",
+      "timestamp": "2025-07-26T17:24:14.604329"
+    },
+    {
+      "test": "Data Sync",
+      "status": "PASS",
+      "details": "Successfully synced Finviz data",
+      "timestamp": "2025-07-26T17:24:15.036663"
+    }
+  ]
+}
