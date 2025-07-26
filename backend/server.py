@@ -661,9 +661,14 @@ async def advanced_screening(
 
 # API v1 routes (for compatibility)
 @app.get("/api/v1/securities")
-async def api_get_securities():
+async def api_get_securities(
+    q: Optional[str] = Query(None, description="Search query"),
+    asset_type: Optional[str] = Query(None, description="Asset type filter"),
+    sector: Optional[str] = Query(None, description="Sector filter"),
+    limit: int = Query(20, description="Limit results")
+):
     """API v1: Get all securities"""
-    return await get_securities()
+    return await get_securities(q, asset_type, sector, limit)
 
 @app.get("/api/v1/securities/{ticker}")
 async def api_get_security(ticker: str):
