@@ -98,6 +98,8 @@ function App() {
       getMarketData: 'Obtenir Données Marché',
       getCryptoData: 'Obtenir Données Crypto',
       getTechnicalAnalysis: 'Obtenir Analyse Technique',
+      showChart: 'Afficher Graphique',
+      hideChart: 'Masquer Graphique',
       refreshData: 'Actualiser Données',
       syncing: 'Synchronisation...',
       loading: 'Chargement...',
