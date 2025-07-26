@@ -559,6 +559,23 @@ function App() {
                     {expandedCharts[security.ticker] ? t.hideChart : t.showChart}
                   </button>
                   
+                  {expandedCharts[security.ticker] && (
+                    <div style={{display: 'flex', gap: '0.5rem'}}>
+                      <button
+                        className={`btn btn-sm ${chartType === 'basic' ? 'btn-primary' : 'btn-secondary'}`}
+                        onClick={() => setChartType('basic')}
+                      >
+                        {t.basicChart}
+                      </button>
+                      <button
+                        className={`btn btn-sm ${chartType === 'advanced' ? 'btn-primary' : 'btn-secondary'}`}
+                        onClick={() => setChartType('advanced')}
+                      >
+                        {t.advancedChart}
+                      </button>
+                    </div>
+                  )}
+                  
                   {security.asset_type === 'crypto' && (
                     <button
                       className="btn btn-accent"
