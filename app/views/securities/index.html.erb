@@ -8,6 +8,7 @@
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/securities">Securities</a></li>
+        <li><a href="/securities/screening">Advanced Screening</a></li>
         <li><a href="/sessions/new">Sign In</a></li>
       </ul>
     </nav>
@@ -18,10 +19,29 @@
   <div class="text-center mb-4">
     <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #1e293b;">Securities Analysis</h1>
     <p style="font-size: 1.1rem; color: #64748b; max-width: 600px; margin: 0 auto;">
-      Explore comprehensive financial data with TrendSpider-inspired analysis tools and real-time Finviz integration.
+      Explore comprehensive financial data with advanced analysis tools, real-time market data, and crypto support.
     </p>
   </div>
   
+  <!-- Asset Type Tabs -->
+  <div class="asset-type-tabs" style="background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+    <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+      <%= link_to "All Securities", securities_path, 
+          class: "tab-link #{'active' if !params[:tab].present?}", 
+          style: "padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s;" %>
+      <%= link_to "Stocks", securities_path(tab: 'stocks'), 
+          class: "tab-link #{'active' if params[:tab] == 'stocks'}", 
+          style: "padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s;" %>
+      <%= link_to "Crypto", securities_path(tab: 'crypto'), 
+          class: "tab-link #{'active' if params[:tab] == 'crypto'}", 
+          style: "padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s;" %>
+      <%= link_to "ETFs", securities_path(tab: 'etfs'), 
+          class: "tab-link #{'active' if params[:tab] == 'etfs'}", 
+          style: "padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s;" %>
+    </div>
+  </div>
+  
+  <!-- Enhanced Search Form -->
   <div class="search-form" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 2rem;">
     <%= form_with url: securities_path, method: :get, local: true, style: "display: flex; gap: 1rem; align-items: end; flex-wrap: wrap;" do |form| %>
       <div style="flex: 1; min-width: 200px;">
@@ -29,17 +49,45 @@
         <%= form.text_field :q, placeholder: "Search by ticker or name...", value: params[:q], 
             style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" %>
       </div>
+      
       <div style="min-width: 120px;">
         <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Market</label>
         <%= form.select :country_code, [["All Markets", ""], ["US Only", "US"]], { selected: params[:country_code] },
             { style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" } %>
       </div>
+      
+      <div style="min-width: 120px;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Asset Type</label>
+        <%= form.select :asset_type, [["All Types", ""], ["Stocks", "stock"], ["Crypto", "crypto"], ["ETFs", "etf"]], { selected: params[:asset_type] },
+            { style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" } %>
+      </div>
+      
+      <div style="min-width: 120px;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;">Sector</label>
+        <%= form.text_field :sector, placeholder: "e.g., Technology", value: params[:sector], 
+            style: "width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;" %>
+      </div>
+      
       <div>
         <%= form.submit "Search", class: "btn btn-primary", style: "padding: 0.75rem 1.5rem;" %>
       </div>
     <% end %>
   </div>
 
+  <!-- Results Summary -->
+  <div style="margin-bottom: 2rem; text-align: center;">
+    <p style="color: #64748b; font-size: 1rem;">
+      Showing <%= @securities.count %> securities
+      <% if params[:q].present? %>
+        for "<%= params[:q] %>"
+      <% end %>
+      <% if params[:tab].present? %>
+        in <%= params[:tab].titleize %>
+      <% end %>
+    </p>
+  </div>
+
+  <!-- Securities Grid -->
   <div class="securities-grid">
     <% @securities.each do |security| %>
       <% finviz_data = security.latest_finviz_data %>
@@ -48,6 +96,9 @@
           <div>
             <div class="security-ticker"><%= security.ticker %></div>
             <div class="security-name"><%= security.name %></div>
+            <div class="security-asset-type" style="display: inline-block; padding: 0.25rem 0.5rem; background: #f3f4f6; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #374151; margin-top: 0.5rem;">
+              <%= security.asset_type&.upcase || 'STOCK' %>
+            </div>
           </div>
           <div style="text-align: right;">
             <% if finviz_data&.price %>
@@ -119,12 +170,36 @@
         
         <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <%= link_to "View Details", security_path(security), class: "btn btn-secondary", style: "padding: 0.5rem 1rem; font-size: 0.9rem; flex: 1;" %>
+          
+          <% if security.crypto? %>
+            <%= link_to "Crypto Data", "#", 
+                onclick: "fetchCryptoData('#{security.ticker}'); return false;", 
+                class: "btn btn-accent", 
+                style: "padding: 0.5rem 1rem; font-size: 0.9rem; background: #7c3aed;" %>
+          <% else %>
+            <%= link_to "Technical Analysis", "#", 
+                onclick: "fetchTechnicalAnalysis('#{security.ticker}'); return false;", 
+                class: "btn btn-accent", 
+                style: "padding: 0.5rem 1rem; font-size: 0.9rem; background: #0ea5e9;" %>
+          <% end %>
+          
           <% unless finviz_data&.synced_at && finviz_data.synced_at > 15.minutes.ago %>
             <%= link_to "Sync Data", "#", 
                 onclick: "syncFinvizData('#{security.ticker}'); return false;", 
                 class: "btn btn-primary", 
                 style: "padding: 0.5rem 1rem; font-size: 0.9rem; background: #059669;" %>
           <% end %>
+        </div>
+        
+        <!-- Data Display Areas -->
+        <div id="crypto-data-<%= security.ticker %>" class="data-display" style="display: none; margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <h4 style="margin-bottom: 0.5rem; color: #1e293b;">Crypto Data</h4>
+          <div class="crypto-data-content"></div>
+        </div>
+        
+        <div id="technical-data-<%= security.ticker %>" class="data-display" style="display: none; margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <h4 style="margin-bottom: 0.5rem; color: #1e293b;">Technical Analysis</h4>
+          <div class="technical-data-content"></div>
         </div>
       </div>
     <% end %>
@@ -135,7 +210,7 @@
       <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
       <h3 style="margin-bottom: 1rem; color: #1e293b;">No Securities Found</h3>
       <p style="color: #64748b; margin-bottom: 2rem;">Try adjusting your search criteria or browse all available securities.</p>
-      <a href="/securities" class="btn btn-primary">View All Securities</a>
+      <%= link_to "View All Securities", securities_path, class: "btn btn-primary" %>
     </div>
   <% end %>
 </div>
@@ -145,6 +220,38 @@
     <p>&copy; 2025 moroinvest. Professional investment analysis platform with advanced market research capabilities.</p>
   </div>
 </footer>
+
+<style>
+.tab-link {
+  color: #64748b;
+  background: transparent;
+}
+
+.tab-link:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.tab-link.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.data-display {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
 
 <script>
 function syncFinvizData(ticker) {
@@ -189,6 +296,89 @@ function syncFinvizData(ticker) {
       button.disabled = false;
       button.style.background = '';
     }, 2000);
+  });
+}
+
+function fetchCryptoData(ticker) {
+  const button = event.target;
+  const originalText = button.textContent;
+  const dataDiv = document.getElementById(`crypto-data-${ticker}`);
+  const contentDiv = dataDiv.querySelector('.crypto-data-content');
+  
+  button.textContent = 'Loading...';
+  button.disabled = true;
+  
+  fetch(`/securities/${ticker}/crypto_data`)
+  .then(response => response.json())
+  .then(data => {
+    if (data.crypto) {
+      contentDiv.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; font-size: 0.9rem;">
+          <div><strong>Price:</strong> $${data.crypto.price || 'N/A'}</div>
+          <div><strong>Change:</strong> ${data.crypto.change || 'N/A'}</div>
+          <div><strong>Volume:</strong> ${data.crypto.volume || 'N/A'}</div>
+          <div><strong>Market Cap:</strong> $${data.crypto.market_cap || 'N/A'}</div>
+        </div>
+      `;
+      dataDiv.style.display = 'block';
+      button.textContent = 'Refresh';
+      button.disabled = false;
+    } else {
+      contentDiv.innerHTML = '<p style="color: #ef4444;">Failed to load crypto data</p>';
+      dataDiv.style.display = 'block';
+      button.textContent = originalText;
+      button.disabled = false;
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    contentDiv.innerHTML = '<p style="color: #ef4444;">Error loading crypto data</p>';
+    dataDiv.style.display = 'block';
+    button.textContent = originalText;
+    button.disabled = false;
+  });
+}
+
+function fetchTechnicalAnalysis(ticker) {
+  const button = event.target;
+  const originalText = button.textContent;
+  const dataDiv = document.getElementById(`technical-data-${ticker}`);
+  const contentDiv = dataDiv.querySelector('.technical-data-content');
+  
+  button.textContent = 'Loading...';
+  button.disabled = true;
+  
+  fetch(`/securities/${ticker}/technical_analysis`)
+  .then(response => response.json())
+  .then(data => {
+    if (data.indicators) {
+      const indicators = data.indicators;
+      contentDiv.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.5rem; font-size: 0.9rem;">
+          <div><strong>SMA 20:</strong> ${indicators.sma_20 || 'N/A'}</div>
+          <div><strong>SMA 50:</strong> ${indicators.sma_50 || 'N/A'}</div>
+          <div><strong>RSI:</strong> ${indicators.rsi || 'N/A'}</div>
+          <div><strong>MACD:</strong> ${indicators.macd?.macd || 'N/A'}</div>
+          <div><strong>BB Upper:</strong> ${indicators.bollinger_bands?.upper || 'N/A'}</div>
+          <div><strong>BB Lower:</strong> ${indicators.bollinger_bands?.lower || 'N/A'}</div>
+        </div>
+      `;
+      dataDiv.style.display = 'block';
+      button.textContent = 'Refresh';
+      button.disabled = false;
+    } else {
+      contentDiv.innerHTML = '<p style="color: #ef4444;">Failed to load technical analysis</p>';
+      dataDiv.style.display = 'block';
+      button.textContent = originalText;
+      button.disabled = false;
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    contentDiv.innerHTML = '<p style="color: #ef4444;">Error loading technical analysis</p>';
+    dataDiv.style.display = 'block';
+    button.textContent = originalText;
+    button.disabled = false;
   });
 }
 </script>
