@@ -272,6 +272,14 @@ function App() {
     setScreeningResults([]);
   };
 
+  // Toggle chart display
+  const toggleChart = (ticker) => {
+    setExpandedCharts(prev => ({
+      ...prev,
+      [ticker]: !prev[ticker]
+    }));
+  };
+
   // Filter securities based on active tab
   const getFilteredSecurities = () => {
     if (showScreening) {
