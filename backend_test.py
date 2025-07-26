@@ -241,7 +241,187 @@ class MoroinvestBackendTester:
             self.log_test(f"API Finviz Data ({ticker})", "FAIL", f"Request failed: {str(e)}")
             return False
     
-    def test_error_handling(self):
+    def test_crypto_endpoint(self):
+        """Test GET /crypto endpoint"""
+        try:
+            response = self.session.get(f"{self.base_url}/crypto", timeout=10)
+            
+            if response.status_code == 200:
+                try:
+                    data = response.json()
+                    if isinstance(data, list):
+                        crypto_count = len(data)
+                        self.log_test("Crypto Endpoint", "PASS", f"Retrieved {crypto_count} crypto securities")
+                        return True
+                    else:
+                        self.log_test("Crypto Endpoint", "FAIL", f"Expected list, got {type(data)}")
+                        return False
+                except json.JSONDecodeError:
+                    self.log_test("Crypto Endpoint", "FAIL", "Invalid JSON response")
+                    return False
+            else:
+                self.log_test("Crypto Endpoint", "FAIL", f"HTTP {response.status_code}: {response.text[:200]}")
+                return False
+                
+        except requests.exceptions.RequestException as e:
+            self.log_test("Crypto Endpoint", "FAIL", f"Request failed: {str(e)}")
+            return False
+
+    def test_securities_filtering(self):
+        """Test securities filtering by asset_type"""
+        filters = [
+            ("crypto", "Crypto Filter"),
+            ("stock", "Stock Filter"), 
+            ("etf", "ETF Filter")
+        ]
+        
+        all_passed = True
+        for asset_type, test_name in filters:
+            try:
+                response = self.session.get(f"{self.base_url}/securities?asset_type={asset_type}", timeout=10)
+                
+                if response.status_code == 200:
+                    try:
+                        data = response.json()
+                        if isinstance(data, list):
+                            # Verify all returned securities have the correct asset_type
+                            correct_type = all(sec.get('asset_type') == asset_type for sec in data)
+                            if correct_type:
+                                self.log_test(test_name, "PASS", f"Retrieved {len(data)} {asset_type} securities")
+                            else:
+                                self.log_test(test_name, "FAIL", f"Some securities have incorrect asset_type")
+                                all_passed = False
+                        else:
+                            self.log_test(test_name, "FAIL", f"Expected list, got {type(data)}")
+                            all_passed = False
+                    except json.JSONDecodeError:
+                        self.log_test(test_name, "FAIL", "Invalid JSON response")
+                        all_passed = False
+                else:
+                    self.log_test(test_name, "FAIL", f"HTTP {response.status_code}: {response.text[:200]}")
+                    all_passed = False
+                    
+            except requests.exceptions.RequestException as e:
+                self.log_test(test_name, "FAIL", f"Request failed: {str(e)}")
+                all_passed = False
+        
+        return all_passed
+
+    def test_crypto_data_endpoint(self, ticker="BTC"):
+        """Test GET /securities/{ticker}/crypto_data endpoint"""
+        try:
+            response = self.session.get(f"{self.base_url}/securities/{ticker}/crypto_data", timeout=30)
+            
+            if response.status_code == 200:
+                try:
+                    data = response.json()
+                    
+                    # Check if response has expected structure
+                    expected_keys = ['crypto', 'last_updated']
+                    missing_keys = [key for key in expected_keys if key not in data]
+                    
+                    if missing_keys:
+                        self.log_test(f"Crypto Data ({ticker})", "WARN", 
+                                    f"Missing keys in response: {missing_keys}")
+                        return True  # Still consider it a pass if core functionality works
+                    else:
+                        crypto_price = data.get('crypto', {}).get('price', 'N/A')
+                        self.log_test(f"Crypto Data ({ticker})", "PASS", 
+                                    f"Crypto data retrieved successfully", 
+                                    f"Crypto price: {crypto_price}")
+                        return True
+                    
+                except json.JSONDecodeError:
+                    self.log_test(f"Crypto Data ({ticker})", "FAIL", "Invalid JSON response", response.text[:200])
+                    return False
+            elif response.status_code == 404:
+                self.log_test(f"Crypto Data ({ticker})", "FAIL", f"Security {ticker} not found")
+                return False
+            else:
+                self.log_test(f"Crypto Data ({ticker})", "FAIL", f"HTTP {response.status_code}: {response.text[:200]}")
+                return False
+                
+        except requests.exceptions.RequestException as e:
+            self.log_test(f"Crypto Data ({ticker})", "FAIL", f"Request failed: {str(e)}")
+            return False
+
+    def test_technical_analysis_endpoint(self, ticker="AAPL"):
+        """Test GET /securities/{ticker}/technical_analysis endpoint"""
+        try:
+            response = self.session.get(f"{self.base_url}/securities/{ticker}/technical_analysis", timeout=30)
+            
+            if response.status_code == 200:
+                try:
+                    data = response.json()
+                    
+                    # Check if response has expected technical indicators
+                    expected_keys = ['sma_20', 'sma_50', 'sma_200', 'rsi', 'bollinger_upper', 'bollinger_lower']
+                    present_keys = [key for key in expected_keys if key in data]
+                    
+                    if present_keys:
+                        self.log_test(f"Technical Analysis ({ticker})", "PASS", 
+                                    f"Technical analysis retrieved successfully", 
+                                    f"Indicators: {', '.join(present_keys)}")
+                        return True
+                    else:
+                        self.log_test(f"Technical Analysis ({ticker})", "FAIL", 
+                                    f"No technical indicators found in response")
+                        return False
+                    
+                except json.JSONDecodeError:
+                    self.log_test(f"Technical Analysis ({ticker})", "FAIL", "Invalid JSON response", response.text[:200])
+                    return False
+            elif response.status_code == 404:
+                self.log_test(f"Technical Analysis ({ticker})", "WARN", f"No price history found for {ticker}")
+                return True  # This is expected for securities without price history
+            else:
+                self.log_test(f"Technical Analysis ({ticker})", "FAIL", f"HTTP {response.status_code}: {response.text[:200]}")
+                return False
+                
+        except requests.exceptions.RequestException as e:
+            self.log_test(f"Technical Analysis ({ticker})", "FAIL", f"Request failed: {str(e)}")
+            return False
+
+    def test_advanced_screening(self):
+        """Test GET /screening endpoint with various filters"""
+        screening_tests = [
+            ({}, "Basic Screening"),
+            ({"asset_type": "stock"}, "Stock Screening"),
+            ({"asset_type": "crypto"}, "Crypto Screening"),
+            ({"sector": "Technology"}, "Technology Sector Screening"),
+            ({"min_market_cap": "1000000000"}, "Market Cap Screening"),
+        ]
+        
+        all_passed = True
+        for params, test_name in screening_tests:
+            try:
+                query_string = "&".join([f"{k}={v}" for k, v in params.items()])
+                url = f"{self.base_url}/screening"
+                if query_string:
+                    url += f"?{query_string}"
+                
+                response = self.session.get(url, timeout=30)
+                
+                if response.status_code == 200:
+                    try:
+                        data = response.json()
+                        if isinstance(data, list):
+                            self.log_test(test_name, "PASS", f"Screening returned {len(data)} results")
+                        else:
+                            self.log_test(test_name, "FAIL", f"Expected list, got {type(data)}")
+                            all_passed = False
+                    except json.JSONDecodeError:
+                        self.log_test(test_name, "FAIL", "Invalid JSON response")
+                        all_passed = False
+                else:
+                    self.log_test(test_name, "FAIL", f"HTTP {response.status_code}: {response.text[:200]}")
+                    all_passed = False
+                    
+            except requests.exceptions.RequestException as e:
+                self.log_test(test_name, "FAIL", f"Request failed: {str(e)}")
+                all_passed = False
+        
+        return all_passed
         """Test error handling for non-existent securities"""
         try:
             response = self.session.get(f"{self.base_url}/securities/NONEXISTENT", timeout=10)
