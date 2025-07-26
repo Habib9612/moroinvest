@@ -545,6 +545,13 @@ function App() {
                     {loadingFinviz[security.ticker] ? t.loading : t.getMarketData}
                   </button>
                   
+                  <button
+                    className="btn btn-secondary"
+                    onClick={() => toggleChart(security.ticker)}
+                  >
+                    {expandedCharts[security.ticker] ? t.hideChart : t.showChart}
+                  </button>
+                  
                   {security.asset_type === 'crypto' && (
                     <button
                       className="btn btn-secondary"
@@ -565,6 +572,17 @@ function App() {
                     </button>
                   )}
                 </div>
+                
+                {/* Chart Display */}
+                {expandedCharts[security.ticker] && (
+                  <div style={{marginTop: '1.5rem'}}>
+                    <SecurityChart 
+                      ticker={security.ticker}
+                      finvizData={finvizData[security.ticker]}
+                      technicalData={technicalData[security.ticker]}
+                    />
+                  </div>
+                )}
                 
                 {/* Market Data */}
                 {finvizData[security.ticker] && !finvizData[security.ticker].error && (
