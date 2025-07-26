@@ -422,19 +422,20 @@ class MoroinvestBackendTester:
                 all_passed = False
         
         return all_passed
-        """Test error handling for non-existent securities"""
+
+    def test_error_handling(self):
+        """Test error handling for invalid requests"""
         try:
-            response = self.session.get(f"{self.base_url}/securities/NONEXISTENT", timeout=10)
-            
+            # Test invalid ticker
+            response = self.session.get(f"{self.base_url}/securities/INVALID", timeout=10)
             if response.status_code == 404:
-                self.log_test("Error Handling", "PASS", "Properly handles non-existent security")
+                self.log_test("Error Handling - Invalid Ticker", "PASS", "Correctly returns 404 for invalid ticker")
                 return True
             else:
-                self.log_test("Error Handling", "FAIL", f"Expected 404, got {response.status_code}")
+                self.log_test("Error Handling - Invalid Ticker", "FAIL", f"Expected 404, got {response.status_code}")
                 return False
-                
         except requests.exceptions.RequestException as e:
-            self.log_test("Error Handling", "FAIL", f"Request failed: {str(e)}")
+            self.log_test("Error Handling - Invalid Ticker", "FAIL", f"Request failed: {str(e)}")
             return False
     
     def test_multiple_securities(self):
