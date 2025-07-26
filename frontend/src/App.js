@@ -105,6 +105,8 @@ function App() {
       getTechnicalAnalysis: 'Obtenir Analyse Technique',
       showChart: 'Afficher Graphique',
       hideChart: 'Masquer Graphique',
+      basicChart: 'Graphique Simple',
+      advancedChart: 'Graphique Avancé',
       refreshData: 'Actualiser Données',
       syncing: 'Synchronisation...',
       loading: 'Chargement...',
