@@ -566,7 +566,16 @@ class MoroinvestBackendTester:
         return failed == 0
 
 if __name__ == "__main__":
-    tester = MoroinvestBackendTester()
+    # Use the public URL from frontend .env for testing
+    import os
+    from dotenv import load_dotenv
+    
+    # Load frontend .env to get the public backend URL
+    load_dotenv('/app/frontend/.env')
+    public_url = os.getenv('REACT_APP_BACKEND_URL', 'http://localhost:8001')
+    
+    print(f"🌐 Testing against public URL: {public_url}")
+    tester = MoroinvestBackendTester(base_url=public_url)
     success = tester.run_all_tests()
     
     # Save detailed results to file
